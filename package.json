@@ -10,6 +10,7 @@
     "render-one": "node scripts/render-one.mjs",
     "factory": "node scripts/night-factory.mjs",
     "plan": "node scripts/plan-matrix.mjs",
+    "fetch:stock": "node scripts/fetch-stock.mjs",
     "preflight:media": "node scripts/media-preflight.mjs",
     "qa:preflight": "node scripts/qa-preflight.mjs",
     "qa:stills": "node scripts/qa-preflight.mjs --with-stills",
@@ -22,6 +23,7 @@
     "@remotion/google-fonts": "4.0.547",
     "@remotion/media-utils": "4.0.547",
     "@remotion/renderer": "4.0.547",
+    "lucide-react": "^1.84.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "4.0.547"

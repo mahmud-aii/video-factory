@@ -11,6 +11,7 @@ import {
 } from 'remotion';
 import { clientAsset, normalizeAssetPath } from '../lib/assets';
 import { getContrastInk, hexToRgba } from '../lib/color';
+import { DynamicIcon, isSupportedIconName } from '../components/DynamicIcon';
 import { MONO_FONT_FAMILY } from '../lib/fonts';
 import { containsRtlScript, formatBidiText, getSafeZones, rtlSafeTextStyle } from '../lib/rtl';
 import type {
@@ -176,6 +177,8 @@ const HookSceneView: React.FC<{
     extrapolateRight: 'clamp',
   });
 
+  const hasHookIcon = isSupportedIconName(scene.icon);
+
   return (
     <SafeStage brand={brand} styleRules={styleRules}>
       <div
@@ -200,16 +203,20 @@ const HookSceneView: React.FC<{
               border: `1.5px solid ${hexToRgba(brand.primary, 0.55)}`,
             }}
           >
-            <span
-              style={{
-                width: 14,
-                height: 14,
-                borderRadius: 999,
-                backgroundColor: brand.primary,
-                boxShadow: `0 0 18px ${hexToRgba(brand.primary, 0.85)}`,
-                flexShrink: 0,
-              }}
-            />
+            {hasHookIcon ? (
+              <DynamicIcon name={scene.icon} size={30} color={brand.primary} brand={brand} />
+            ) : (
+              <span
+                style={{
+                  width: 14,
+                  height: 14,
+                  borderRadius: 999,
+                  backgroundColor: brand.primary,
+                  boxShadow: `0 0 18px ${hexToRgba(brand.primary, 0.85)}`,
+                  flexShrink: 0,
+                }}
+              />
+            )}
             <span
               style={rtlSafeTextStyle(brand, {
                 fontSize: 32,
@@ -220,6 +227,23 @@ const HookSceneView: React.FC<{
             >
               {scene.badge}
             </span>
+          </div>
+        ) : hasHookIcon ? (
+          <div
+            style={{
+              opacity: badgeMotion.opacity,
+              transform: badgeMotion.transform,
+              width: 64,
+              height: 64,
+              borderRadius: 20,
+              backgroundColor: hexToRgba(brand.primary, 0.14),
+              border: `1.5px solid ${hexToRgba(brand.primary, 0.5)}`,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <DynamicIcon name={scene.icon} size={34} color={brand.primary} brand={brand} />
           </div>
         ) : null}
 
@@ -301,6 +325,7 @@ const StatSceneView: React.FC<{
   const suffixIsRtl = containsRtlScript(scene.suffix);
   const prefixIsRtl = containsRtlScript(scene.prefix);
   const hasRtlUnit = suffixIsRtl || prefixIsRtl;
+  const hasStatIcon = isSupportedIconName(scene.icon);
 
   return (
     <SafeStage brand={brand} styleRules={styleRules}>
@@ -335,6 +360,24 @@ const StatSceneView: React.FC<{
             pointerEvents: 'none',
           }}
         />
+
+        {hasStatIcon ? (
+          <div
+            style={{
+              width: 68,
+              height: 68,
+              borderRadius: 22,
+              backgroundColor: hexToRgba(brand.primary, 0.14),
+              border: `1.5px solid ${hexToRgba(brand.primary, 0.42)}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 1,
+            }}
+          >
+            <DynamicIcon name={scene.icon} size={36} color={brand.primary} brand={brand} />
+          </div>
+        ) : null}
 
         <div
           style={{
@@ -547,6 +590,8 @@ const BrollTextSceneView: React.FC<{
                 opacity: tagMotion.opacity,
                 transform: tagMotion.transform,
                 display: 'inline-flex',
+                alignItems: 'center',
+                gap: 10,
                 alignSelf: 'flex-start',
                 padding: '10px 24px',
                 borderRadius: 999,
@@ -554,6 +599,9 @@ const BrollTextSceneView: React.FC<{
                 border: `1px solid ${hexToRgba(brand.primary, 0.55)}`,
               }}
             >
+              {isSupportedIconName(scene.icon) ? (
+                <DynamicIcon name={scene.icon} size={28} color={brand.accent} brand={brand} />
+              ) : null}
               <span
                 style={rtlSafeTextStyle(brand, {
                   fontSize: 30,
@@ -564,6 +612,24 @@ const BrollTextSceneView: React.FC<{
               >
                 {scene.tag}
               </span>
+            </div>
+          ) : isSupportedIconName(scene.icon) ? (
+            <div
+              style={{
+                opacity: tagMotion.opacity,
+                transform: tagMotion.transform,
+                width: 56,
+                height: 56,
+                borderRadius: 18,
+                alignSelf: 'flex-start',
+                backgroundColor: hexToRgba(brand.primary, 0.18),
+                border: `1px solid ${hexToRgba(brand.primary, 0.55)}`,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <DynamicIcon name={scene.icon} size={30} color={brand.accent} brand={brand} />
             </div>
           ) : null}
 
@@ -706,6 +772,8 @@ const ImageTextSceneView: React.FC<{
                 opacity: tagMotion.opacity,
                 transform: tagMotion.transform,
                 display: 'inline-flex',
+                alignItems: 'center',
+                gap: 10,
                 alignSelf: 'flex-start',
                 padding: '10px 24px',
                 borderRadius: 999,
@@ -713,6 +781,9 @@ const ImageTextSceneView: React.FC<{
                 border: `1px solid ${hexToRgba(brand.primary, 0.55)}`,
               }}
             >
+              {isSupportedIconName(scene.icon) ? (
+                <DynamicIcon name={scene.icon} size={28} color={brand.accent} brand={brand} />
+              ) : null}
               <span
                 style={rtlSafeTextStyle(brand, {
                   fontSize: 30,
@@ -723,6 +794,24 @@ const ImageTextSceneView: React.FC<{
               >
                 {scene.tag}
               </span>
+            </div>
+          ) : isSupportedIconName(scene.icon) ? (
+            <div
+              style={{
+                opacity: tagMotion.opacity,
+                transform: tagMotion.transform,
+                width: 56,
+                height: 56,
+                borderRadius: 18,
+                alignSelf: 'flex-start',
+                backgroundColor: hexToRgba(brand.primary, 0.18),
+                border: `1px solid ${hexToRgba(brand.primary, 0.55)}`,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <DynamicIcon name={scene.icon} size={30} color={brand.accent} brand={brand} />
             </div>
           ) : null}
 
@@ -1023,6 +1112,7 @@ function normalizeUiCardItem(item: string | UiCardItem): UiCardItem {
     title: item?.title ?? '',
     detail: item?.detail,
     status: item?.status,
+    icon: item?.icon,
   };
 }
 
@@ -1042,6 +1132,8 @@ const UiCardSceneView: React.FC<{
   ).trim();
   const pillText = (scene.timestamp ?? scene.badge ?? '').trim();
   const items = Array.isArray(scene.items) ? scene.items.map(normalizeUiCardItem) : [];
+  const hasHeaderIcon = isSupportedIconName(scene.icon);
+  const headerInk = getContrastInk(brand.primary);
 
   return (
     <SafeStage brand={brand} styleRules={styleRules}>
@@ -1077,7 +1169,7 @@ const UiCardSceneView: React.FC<{
                 height: 60,
                 borderRadius: isWhatsapp ? 999 : 18,
                 backgroundColor: brand.primary,
-                color: getContrastInk(brand.primary),
+                color: headerInk,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1087,7 +1179,13 @@ const UiCardSceneView: React.FC<{
                 flexShrink: 0,
               }}
             >
-              {isWhatsapp ? 'WA' : '●'}
+              {hasHeaderIcon ? (
+                <DynamicIcon name={scene.icon} size={30} color={headerInk} brand={brand} />
+              ) : isWhatsapp ? (
+                'WA'
+              ) : (
+                '●'
+              )}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
               {primaryHeader ? (
@@ -1157,6 +1255,7 @@ const UiCardSceneView: React.FC<{
             const itemOpacity = interpolate(itemSpring, [0, 0.5, 1], [0, 0.9, 1], {
               extrapolateRight: 'clamp',
             });
+            const hasItemIcon = isSupportedIconName(item.icon);
 
             return (
               <div
@@ -1177,9 +1276,9 @@ const UiCardSceneView: React.FC<{
                 <div style={{ display: 'flex', alignItems: 'center', gap: 18, flex: 1 }}>
                   <span
                     style={{
-                      width: 34,
-                      height: 34,
-                      borderRadius: 999,
+                      width: hasItemIcon ? 42 : 34,
+                      height: hasItemIcon ? 42 : 34,
+                      borderRadius: hasItemIcon ? 14 : 999,
                       backgroundColor: hexToRgba(brand.primary, 0.18),
                       border: `1.5px solid ${brand.primary}`,
                       color: brand.primary,
@@ -1191,7 +1290,13 @@ const UiCardSceneView: React.FC<{
                       flexShrink: 0,
                     }}
                   >
-                    {isWhatsapp ? '✓✓' : '✓'}
+                    {hasItemIcon ? (
+                      <DynamicIcon name={item.icon} size={22} color={brand.primary} brand={brand} />
+                    ) : isWhatsapp ? (
+                      '✓✓'
+                    ) : (
+                      '✓'
+                    )}
                   </span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                     <span
@@ -1261,6 +1366,8 @@ const CtaSceneView: React.FC<{
 
   const pulse = 1 + Math.sin((frame / fps) * Math.PI * 2.2) * 0.025;
   const showLogo = Boolean(resolvedAssets?.hasLogo && brand.logoPath);
+  const ctaInk = getContrastInk(brand.primary);
+  const hasCtaIcon = isSupportedIconName(scene.icon);
 
   return (
     <SafeStage brand={brand} styleRules={styleRules}>
@@ -1365,14 +1472,18 @@ const CtaSceneView: React.FC<{
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
+              gap: 16,
             }}
           >
+            {hasCtaIcon ? (
+              <DynamicIcon name={scene.icon} size={36} color={ctaInk} brand={brand} />
+            ) : null}
             <span
               style={rtlSafeTextStyle(brand, {
                 textAlign: 'center',
                 fontSize: 40,
                 fontWeight: 900,
-                color: getContrastInk(brand.primary),
+                color: ctaInk,
                 lineHeight: 1.2,
               })}
             >
@@ -1799,25 +1910,50 @@ const TimelineStepsSceneView: React.FC<{
     extrapolateRight: 'clamp',
   });
 
+  const hasTimelineIcon = isSupportedIconName(scene.icon);
+
   return (
     <SafeStage brand={brand} styleRules={styleRules}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 38 }}>
         {scene.title ? (
-          <h2
+          <div
             style={{
-              ...rtlSafeTextStyle(brand, {
+              opacity: titleMotion.opacity,
+              transform: titleMotion.transform,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 18,
+            }}
+          >
+            {hasTimelineIcon ? (
+              <div
+                style={{
+                  width: 60,
+                  height: 60,
+                  borderRadius: 18,
+                  backgroundColor: hexToRgba(brand.primary, 0.16),
+                  border: `1.5px solid ${hexToRgba(brand.primary, 0.45)}`,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <DynamicIcon name={scene.icon} size={32} color={brand.primary} brand={brand} />
+              </div>
+            ) : null}
+            <h2
+              style={rtlSafeTextStyle(brand, {
                 fontSize: 58,
                 fontWeight: 900,
                 color: brand.text,
                 lineHeight: 1.26,
                 margin: 0,
-              }),
-              opacity: titleMotion.opacity,
-              transform: titleMotion.transform,
-            }}
-          >
-            {scene.title}
-          </h2>
+              })}
+            >
+              {scene.title}
+            </h2>
+          </div>
         ) : null}
 
         <div
@@ -1863,6 +1999,8 @@ const TimelineStepsSceneView: React.FC<{
               extrapolateRight: 'clamp',
             });
             const isFinalStep = idx === steps.length - 1;
+            const stepColor = isFinalStep ? getContrastInk(brand.primary) : brand.primary;
+            const hasStepIcon = isSupportedIconName(step?.icon);
 
             return (
               <div
@@ -1884,7 +2022,7 @@ const TimelineStepsSceneView: React.FC<{
                     borderRadius: 24,
                     backgroundColor: isFinalStep ? brand.primary : brand.surface,
                     border: `2px solid ${brand.primary}`,
-                    color: isFinalStep ? getContrastInk(brand.primary) : brand.primary,
+                    color: stepColor,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -1899,7 +2037,11 @@ const TimelineStepsSceneView: React.FC<{
                     flexShrink: 0,
                   }}
                 >
-                  {step?.number ?? String(idx + 1).padStart(2, '0')}
+                  {hasStepIcon ? (
+                    <DynamicIcon name={step?.icon} size={34} color={stepColor} brand={brand} />
+                  ) : (
+                    step?.number ?? String(idx + 1).padStart(2, '0')
+                  )}
                 </div>
 
                 <div
@@ -2028,6 +2170,7 @@ function formatSceneForBidi(scene: SceneItem, dir: BrandConfig['dir']): SceneIte
               typeof item === 'string'
                 ? f(item)
                 : {
+                    ...item,
                     title: f(item?.title),
                     detail: fo(item?.detail),
                     status: fo(item?.status),

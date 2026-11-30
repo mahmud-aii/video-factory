@@ -72,6 +72,8 @@ export type CaptionsConfig = {
   wordsPerChunk?: number;
 };
 
+export type StockOrientation = 'portrait' | 'landscape' | 'square';
+
 export type BaseScene = {
   id?: string;
   weight: number;
@@ -82,6 +84,7 @@ export type HookScene = BaseScene & {
   badge?: string;
   headline: string;
   subtext?: string;
+  icon?: string;
 };
 
 export type StatScene = BaseScene & {
@@ -93,25 +96,32 @@ export type StatScene = BaseScene & {
   decimals?: number;
   label: string;
   sublabel?: string;
+  icon?: string;
 };
 
 export type BrollTextScene = BaseScene & {
   type: 'broll_text';
   videoPath?: string;
+  stockQuery?: string;
+  stockOrientation?: StockOrientation;
   tag?: string;
   headline: string;
   subtext?: string;
   overlayOpacity?: number;
+  icon?: string;
 };
 
 export type ImageTextScene = BaseScene & {
   type: 'image_text';
   imagePath?: string;
+  stockQuery?: string;
+  stockOrientation?: StockOrientation;
   zoom?: 'in' | 'out';
   tag?: string;
   headline: string;
   subtext?: string;
   overlayOpacity?: number;
+  icon?: string;
 };
 
 export type ComparisonSide = {
@@ -143,6 +153,7 @@ export type UiCardItem = {
   title: string;
   detail?: string;
   status?: string;
+  icon?: string;
 };
 
 export type UiCardScene = BaseScene & {
@@ -153,6 +164,7 @@ export type UiCardScene = BaseScene & {
   badge?: string;
   timestamp?: string;
   headerTitle?: string;
+  icon?: string;
   items?: Array<string | UiCardItem>;
 };
 
@@ -185,11 +197,13 @@ export type TimelineStepItem = {
   number: string;
   title: string;
   subtitle?: string;
+  icon?: string;
 };
 
 export type TimelineStepsScene = BaseScene & {
   type: 'timeline_steps';
   title?: string;
+  icon?: string;
   steps?: TimelineStepItem[];
 };
 
@@ -200,6 +214,7 @@ export type CtaScene = BaseScene & {
   subtext?: string;
   ctaText: string;
   footerText?: string;
+  icon?: string;
 };
 
 export type SceneItem =

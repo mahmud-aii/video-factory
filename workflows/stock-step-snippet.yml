@@ -1,0 +1,27 @@
+# Optional CI steps for .github/workflows/render-factory.yml
+# Paste right after the "Pull client media assets from Google Drive" (`rclone copy`) step:
+#
+# Required/Optional Repository Secrets (Settings -> Secrets and variables -> Actions):
+#   - PIXABAY_API_KEY      (Recommended primary — free video + photo API)
+#   - UNSPLASH_ACCESS_KEY  (Optional — high-aesthetic portrait photos)
+#   - PEXELS_API_KEY       (Optional — secondary video & photo fallback)
+# If none are configured, `fetch-stock.mjs` logs a non-blocking warning and exits 0.
+
+      - name: Auto-fetch missing stock B-roll and photos
+        if: env.SKIP_VIDEO != 'true'
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: node scripts/fetch-stock.mjs "${{ matrix.slug }}" "${{ matrix.videoId }}"
+
+      - name: Sync newly fetched stock assets to Google Drive Evergreen Asset Bank (optional)
+        if: env.DRIVE_ENABLED == 'true' && env.SKIP_VIDEO != 'true'
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: |
+          rclone copy "./clients/${SLUG}" "gdrive:Video-Factory/clients/${SLUG}" \
+            --ignore-existing \
+            --exclude "*.json" \
+            --exclude "*.tmp" \
+            --exclude ".gitkeep" || true

@@ -60,8 +60,17 @@ For any new Lego scene, audio pipeline change, or structural refactor:
 - **Mobile Safe Zones & Captions:**
   - Keep primary content within `9:16` safe zones: `top >= 220px`, `bottom >= 340px`, `horizontal >= 64px`.
   - `src/components/CaptionOverlay.tsx` renders 3–4 word Faster-Whisper chunks at `bottom: 340px`, highlighting the active spoken word in `brand.primary` with `letterSpacing: '0px'` for RTL.
+- **Hands-Free Auto-Stock Media Rule (`scripts/fetch-stock.mjs`):**
+  - **Cache-First Priority (Google Flow / Drive Always Wins):** Local files in `clients/{slug}/{broll,images}/` pulled from Google Drive are **never** overwritten (`[SKIP - EXISTS]`).
+  - **Multi-Provider Waterfall:** When an asset is missing locally and `scene.stockQuery` is specified:
+    - `broll_text` (video): **Pixabay Video API** primary (portrait HD `height > width`, `720 <= height <= 1920`, or clean `medium` HD `<= 1920` fallback to prevent 4K OOM) -> optional **Pexels Video API** fallback.
+    - `image_text` (photo): **Unsplash API** (`w=1080&q=85`) -> **Pixabay Image API** -> optional **Pexels Photo API**.
+  - **Faceless English `stockQuery` Convention:** Always write concise, brand-safe, faceless 2–5 word **English** search phrases (e.g., `"modern office desk workspace"`, `"aerial city skyline architecture"`, `"digital analytics dashboard screen"`). Avoid close-up human portraits and never include off-brand/immodest keywords (enforced by `qa-preflight.mjs` and `fetch-stock.mjs`).
+  - **Zero Secrets in Git:** Read `PIXABAY_API_KEY`, `UNSPLASH_ACCESS_KEY`, and `PEXELS_API_KEY` strictly from `process.env` at runtime; missing keys degrade gracefully to styled Remotion fallbacks.
+- **Vector Icon Support (`src/components/DynamicIcon.tsx`):**
+  - Use optional kebab-case `icon` names from the curated 30+ `lucide-react` business/SaaS/directory registry (`shield-check`, `check-circle`, `trending-up`, `building-2`, `map-pin`, `globe`, `rocket`, etc.) on `hook`, `stat`, `broll_text`, `image_text`, `ui_card`, `timeline_steps`, and `cta` scenes. Unknown names safely render `null`.
 - **Brand-Specific Compliance (`khidmatyar`):**
-  - Unified spelling `خدمت يار` (`خدمت يار | KHIDMATYAR`), restrained gold `#D4AF37` strictly `<= 5%` of frame area, `noIconRotation: true` (zero spinning/tilted icons), zero neon glow, modest Afghan cultural framing.
+  - Unified spelling `خدمت يار` (`خدمت يار | KHIDMATYAR`), restrained gold `#D4AF37` strictly `<= 5%` of frame area, `noIconRotation: true` (zero spinning/tilted icons in `DynamicIcon` or scene views), zero neon glow, modest Afghan cultural framing.
 - **GitHub OAuth Workflow Safeguard:**
   - Do NOT edit `.github/workflows/*.yml` from cloud OAuth tokens lacking `workflow` scope; place proposed workflow step snippets under `workflows/` so `git push` never gets rejected.
 
@@ -72,8 +81,9 @@ For any new Lego scene, audio pipeline change, or structural refactor:
 - Official Remotion skills: `.agents/skills/remotion-*` (14 official `remotion-dev/skills` modules) + `.agent/skills/remotion/SKILL.md`.
 - Standards rulebook: `.agent/rules/video-factory-standards.md`.
 - Key CLI scripts:
-  - `npm run verify` — JSON schema + path + scene weight + static RTL + `tsc --noEmit` preflight.
+  - `npm run verify` — JSON schema + path + `stockQuery`/icon + scene weight + static RTL + `tsc --noEmit` preflight.
   - `npm run qa:stills` — Full preflight + 3-frame headless Chromium still smoke test (`start`, `mid`, `end`).
+  - `npm run fetch:stock -- <slug> [videoId] [--dry-run] [--strict]` — Cache-first multi-provider stock B-roll & photo fetcher (Pixabay + optional Unsplash/Pexels).
   - `npm run preflight:media -- <slug> [videoId] [--strict] [--normalize]` — Non-destructive `ffprobe`/`ffmpeg` media inspector & loudness normalizer.
   - `npm run plan -- <slug|all>` — Inspect GitHub Actions Matrix payload locally.
   - `npm run new-client -- <slug> "Display Name"` — Clone `clients/_template` into a new brand workspace.
