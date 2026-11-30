@@ -38,8 +38,13 @@ description: Mandatory architecture, RTL typography, safe-zone, media preflight,
    - Respect mobile vertical safe zones: `top >= 220px`, `bottom >= 340px`, `horizontal >= 64px`.
    - Target `sum(scene.weight) === 100` on production `batch.json` videos; disable `demo_001` (`"enabled": false`) on non-template client workspaces when not actively testing.
    - Sync `CaptionOverlay.tsx` to Faster-Whisper word timestamps (`3–4` words/chunk, `bottom: 340px`, `brand.primary` active-word highlight).
-5. **Client Brand DNA (`khidmatyar`):**
+5. **Hands-Free Stock Media & Vector Icons (`fetch-stock.mjs` + `DynamicIcon.tsx`):**
+   - **Cache-First Priority:** Local files synced from Google Drive (`clients/{slug}/{broll,images}/`) always take precedence (`[SKIP - EXISTS]`).
+   - **Provider Waterfall:** Pixabay primary for `broll_text` videos (`<= 1920p` portrait HD preferred, `medium` HD `<= 1920` fallback to prevent 4K OOM) + optional Pexels; Unsplash -> Pixabay -> Pexels for `image_text` photos. Read `PIXABAY_API_KEY`, `UNSPLASH_ACCESS_KEY`, and `PEXELS_API_KEY` strictly from `process.env` (never hardcode secrets).
+   - **Faceless English `stockQuery` Convention:** Write clean, modest, faceless 2–5 word English queries (e.g., `"modern corporate office interior"`, `"city skyline architecture dusk"`). Never include blocked off-brand keywords (`bikini`, `swimwear`, `lingerie`, `alcohol`, `wine`, `beer`, `bar`, `nightclub`, `casino`, `gambling`, `tattoo`, `cigarette`, `smoking`, `sexy`).
+   - **Curated Lucide Icons:** Use kebab-case `icon` names from `DynamicIcon.tsx` (30+ business/SaaS/directory icons); unknown names return `null` safely. Never apply continuous rotation to icons.
+6. **Client Brand DNA (`khidmatyar`):**
    - Spelling: `خدمت يار` (`خدمت يار | KHIDMATYAR`).
    - Gold `#D4AF37` strictly `<= 5%` visual budget; `noIconRotation: true`; modest visuals; zero neon glare.
-6. **Workflow OAuth Safety:**
-   - Never modify `.github/workflows/render-factory.yml` directly unless `workflow` token scope is confirmed; write proposed workflow steps to `workflows/qa-step-snippet.yml`.
+7. **Workflow OAuth Safety:**
+   - Never modify `.github/workflows/render-factory.yml` directly unless `workflow` token scope is confirmed; write proposed workflow steps under `workflows/` (e.g., `workflows/qa-step-snippet.yml`, `workflows/stock-step-snippet.yml`).

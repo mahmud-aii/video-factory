@@ -21,6 +21,11 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  SUPPORTED_ICON_NAMES,
+  SUPPORTED_STOCK_ORIENTATIONS,
+  findBlockedStockKeyword,
+} from './lib/stock-safety.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -43,6 +48,46 @@ const SUPPORTED_SCENE_TYPES = new Set([
 ]);
 
 const HEX_COLOR_REGEX = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+
+function validateIconName(rawIcon, contextLabel, errors, warnings) {
+  if (rawIcon === undefined || rawIcon === null || rawIcon === '') {
+    return;
+  }
+  if (typeof rawIcon !== 'string') {
+    errors.push(`${contextLabel}: expected string icon name, got ${typeof rawIcon}`);
+    return;
+  }
+  const normalized = rawIcon.trim().toLowerCase();
+  if (!normalized || !SUPPORTED_ICON_NAMES.has(normalized)) {
+    warnings.push(
+      `${contextLabel}: unsupported Lucide icon "${rawIcon}" (DynamicIcon will safely omit it)`
+    );
+  }
+}
+
+function validateStockSceneFields(scene, sceneLabel, errors) {
+  if (scene.stockQuery !== undefined) {
+    if (typeof scene.stockQuery !== 'string' || scene.stockQuery.trim().length === 0) {
+      errors.push(`${sceneLabel}#stockQuery: must be a non-empty string when specified`);
+    } else {
+      const blocked = findBlockedStockKeyword(scene.stockQuery);
+      if (blocked) {
+        errors.push(
+          `${sceneLabel}#stockQuery: contains blocked off-brand keyword "${blocked}" ("${scene.stockQuery}")`
+        );
+      }
+    }
+  }
+
+  if (
+    scene.stockOrientation !== undefined &&
+    !SUPPORTED_STOCK_ORIENTATIONS.has(scene.stockOrientation)
+  ) {
+    errors.push(
+      `${sceneLabel}#stockOrientation: must be "portrait", "landscape", or "square" (got "${scene.stockOrientation}")`
+    );
+  }
+}
 
 function walkFiles(dir, extFilter) {
   const results = [];
@@ -235,11 +280,41 @@ function validateClientWorkspaces(errors, warnings) {
           weightSum += weight;
         }
 
+        validateIconName(scene.icon, `${sceneLabel}#icon`, errors, warnings);
+
         if (scene.type === 'broll_text') {
           validateRelativeForwardSlashPath(scene.videoPath, `${sceneLabel}#videoPath`, errors);
+          validateStockSceneFields(scene, sceneLabel, errors);
         }
         if (scene.type === 'image_text') {
           validateRelativeForwardSlashPath(scene.imagePath, `${sceneLabel}#imagePath`, errors);
+          validateStockSceneFields(scene, sceneLabel, errors);
+        }
+        if (scene.type === 'ui_card' && Array.isArray(scene.items)) {
+          for (let itemIdx = 0; itemIdx < scene.items.length; itemIdx++) {
+            const item = scene.items[itemIdx];
+            if (item && typeof item === 'object') {
+              validateIconName(
+                item.icon,
+                `${sceneLabel}#items[${itemIdx}].icon`,
+                errors,
+                warnings
+              );
+            }
+          }
+        }
+        if (scene.type === 'timeline_steps' && Array.isArray(scene.steps)) {
+          for (let stepIdx = 0; stepIdx < scene.steps.length; stepIdx++) {
+            const step = scene.steps[stepIdx];
+            if (step && typeof step === 'object') {
+              validateIconName(
+                step.icon,
+                `${sceneLabel}#steps[${stepIdx}].icon`,
+                errors,
+                warnings
+              );
+            }
+          }
         }
       }
 
@@ -433,6 +508,7 @@ function runHeadlessStillSmokeCheck(errors) {
         {
           type: 'hook',
           weight: 34,
+          icon: 'shield-check',
           badge: 'فحص الجودة السحابي',
           headline: 'تأكد من سلامة التصميم قبل الرندر',
           subtext: 'اختبار آلي للخطوط العربية والهوامش الآمنة',
@@ -440,6 +516,7 @@ function runHeadlessStillSmokeCheck(errors) {
         {
           type: 'stat',
           weight: 33,
+          icon: 'trending-up',
           value: 100,
           suffix: '%',
           label: 'جاهزية خط الإنتاج السحابي',
@@ -448,6 +525,7 @@ function runHeadlessStillSmokeCheck(errors) {
         {
           type: 'cta',
           weight: 33,
+          icon: 'rocket',
           eyebrow: 'TEKVIYO',
           headline: 'جاهز للرندر المتوازي على GitHub Actions',
           ctaText: 'ابدأ الدفعة الآن',
