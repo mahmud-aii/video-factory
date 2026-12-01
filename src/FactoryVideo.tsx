@@ -148,7 +148,7 @@ export const FactoryVideo: React.FC<FactoryVideoProps> = ({
                     width: `${localProgress * 100}%`,
                     height: '100%',
                     borderRadius: 999,
-                    backgroundColor: brand.primary,
+                    background: brand.ctaGradient ?? brand.primary,
                     marginLeft: brand.dir === 'rtl' ? 'auto' : 0,
                   }}
                 />

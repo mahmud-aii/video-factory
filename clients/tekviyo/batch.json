@@ -10,8 +10,8 @@
     {
       "id": "demo_001",
       "enabled": false,
-      "title": "TEKVIYO Cloud Automation Demo",
-      "caption": "TEKVIYO تبني لك أنظمة أتمتة ذكية تعمل 24/7 في السحابة بدون تدخل يدوي. #TEKVIYO #AI #Automation",
+      "title": "Tekviyo | تيك فيو — حلول رقمية للأعمال",
+      "caption": "تيك فيو — نبني حضورك الرقمي. ننمّي أعمالك. وننظّم عملياتك. تواصل معنا عبر واتساب: +90 582 553 52 52 أو عبر tekviyo.com #TEKVIYO #تيك_فيو",
       "audio": {
         "voicePath": "audio/demo_001.wav",
         "bgmPath": "audio/bgm.mp3",
@@ -27,49 +27,69 @@
       "scenes": [
         {
           "type": "hook",
-          "weight": 1,
-          "badge": "هندسة الأتمتة السحابية",
-          "headline": "وداعاً للعمل اليدوي المتكرر",
-          "subtext": "أنظمة ذكية تدير عملياتك الرقمية بسرعة فائقة"
+          "weight": 22,
+          "icon": "shield-check",
+          "badge": "تيك فيو | حلول رقمية للأعمال",
+          "headline": "نبني حضورك الرقمي وننظّم عملياتك",
+          "subtext": "أنظمة متكاملة لنمو أعمالك بثبات واحترافية"
+        },
+        {
+          "type": "broll_text",
+          "weight": 20,
+          "icon": "building-2",
+          "videoPath": "broll/demo_workspace.mp4",
+          "stockQuery": "modern corporate tech office desk",
+          "stockOrientation": "portrait",
+          "tag": "بيئة عمل منظّمة",
+          "headline": "حضور رقمي يعكس قيمة علامتك",
+          "subtext": "مواقع وأنظمة مصمّمة خصيصاً لتحقيق نتائج قابلة للقياس"
         },
         {
           "type": "stat",
-          "weight": 1,
+          "weight": 18,
+          "icon": "trending-up",
           "value": 94,
           "prefix": "+",
           "suffix": "%",
-          "label": "توفير في وقت التشغيل الأسبوعي",
-          "sublabel": "قياس فعلي على خطوط الإنتاج السحابية"
+          "label": "كفاءة أعلى في إدارة العمليات اليومية",
+          "sublabel": "قياس فعلي على أنظمة تيك فيو السحابية"
         },
         {
           "type": "ui_card",
-          "weight": 1,
+          "weight": 20,
           "variant": "saas",
-          "appName": "TEKVIYO Cloud Engine",
+          "icon": "layers",
+          "appName": "Tekviyo | تيك فيو",
           "timestamp": "مباشر",
-          "headerTitle": "تحديث حالة خط الإنتاج",
+          "headerTitle": "منظومة الأعمال المتكاملة",
           "items": [
             {
-              "title": "مزامنة البيانات عبر السحابة",
-              "status": "مكتمل"
+              "icon": "globe",
+              "title": "تطوير الهوية والموقع الرقمي",
+              "detail": "tekviyo.com",
+              "status": "مفعّل"
             },
             {
-              "title": "توليد التقارير والفيديوهات تلقائياً",
+              "icon": "cpu",
+              "title": "أتمتة المبيعات ومتابعة العملاء",
               "status": "نشط"
             },
             {
-              "title": "إشعارات فورية لفريق التشغيل",
-              "status": "تم"
+              "icon": "check-circle",
+              "title": "تقارير أداء لحظية للإدارة",
+              "status": "مكتمل"
             }
           ]
         },
         {
           "type": "cta",
-          "weight": 1,
-          "eyebrow": "TEKVIYO",
-          "headline": "انقل أعمالك إلى الجيل القادم",
-          "subtext": "احجز جلسة تحليل مجانية لعملياتك اليوم",
-          "ctaText": "ابدأ الأتمتة الآن"
+          "weight": 20,
+          "icon": "rocket",
+          "eyebrow": "Tekviyo | تيك فيو",
+          "headline": "ابدأ تنظيم ونمو أعمالك اليوم",
+          "subtext": "تواصل معنا مباشرة عبر واتساب: +90 582 553 52 52",
+          "ctaText": "اطلب استشارتك الآن",
+          "footerText": "tekviyo.com  •  +90 582 553 52 52"
         }
       ]
     }

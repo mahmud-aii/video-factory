@@ -5,12 +5,32 @@
     "minSceneSeconds": 0.9,
     "breathingRoomSeconds": 0.5
   },
+  "maxWordsPerHeadline": 8,
   "safeZones": {
     "top": 220,
     "bottom": 340,
     "horizontal": 72
   },
   "transitionStyle": "spring-cut",
+  "rtlLetterSpacing": "0px",
+  "rtlRules": {
+    "letterSpacing": "0px",
+    "noIconRotation": true,
+    "arabicBrandSpelling": "تيك فيو",
+    "requireTwoWordArabicName": true,
+    "ltrIsolationTag": "<bdi dir=\"ltr\">",
+    "canonicalPhoneLtr": "+90 582 553 52 52",
+    "canonicalDomainLtr": "tekviyo.com"
+  },
+  "typographyRules": {
+    "arabicFont": "Tajawal",
+    "allowedTajawalWeights": [400, 500, 700, 800],
+    "forbidSyntheticWeights": true,
+    "latinFont": "Inter",
+    "monoFont": "JetBrains Mono",
+    "numericVariant": "tabular-nums",
+    "rtlLetterSpacing": "0px"
+  },
   "captionStyle": {
     "wordsPerChunk": 4,
     "bottomOffset": 340,
@@ -18,9 +38,59 @@
     "highlightActiveWord": true,
     "rtlLetterSpacing": "0px"
   },
+  "auroraMaxAreaPct": 5,
+  "auroraAllowedTargets": ["cta_button", "progress_bar", "logo_mark"],
+  "forbidFullFrameAurora": true,
+  "accentMaxUsagePercent": 5,
+  "noWhiteBoxBehindLogo": true,
+  "noTinySloganInSmallLockups": true,
+  "noCircularLogoCrop": true,
+  "noFuzzyLogoGlow": true,
+  "visualModestyRules": {
+    "photographyStyle": "Realistic editorial tech and modern office photography",
+    "attire": "Modest professional business attire",
+    "hijabStandard": "Fully covering modest hijab whenever women appear",
+    "forbid3dCartoonPeople": true,
+    "stockQueryLanguage": "en",
+    "preferFacelessWorkspace": true
+  },
+  "visualPresets": {
+    "obsidian_core": {
+      "description": "Default institutional 60-30-10 dark reel system (WCAG AA verified)",
+      "canvasBg": "#071126",
+      "darkSurface": "#0A1427",
+      "elevatedSurface": "#111F36",
+      "border": "#293950",
+      "primarySignal": "#36D4FF",
+      "controlledViolet": "#9766FF",
+      "text": "#E8EFFB",
+      "mutedText": "#B7C5DA"
+    },
+    "reel_direct_offer": {
+      "description": "Direct offer & reel cover high-conversion campaign preset",
+      "coverBg": "#080B38",
+      "canvasBg": "#060A30",
+      "campaignPurple": "#8C11DE",
+      "campaignPurpleHighlight": "#9919DE",
+      "primarySignal": "#36D4FF",
+      "text": "#E8EFFB",
+      "mutedText": "#B7C5DA"
+    },
+    "calm_purple_edu": {
+      "description": "Light editorial & educational reel/carousel preset",
+      "canvasBg": "#F4F0FE",
+      "accent": "#8C13D1",
+      "signalText": "#0F63CE",
+      "signalGraphic": "#1674E8",
+      "violetText": "#6841C6"
+    }
+  },
+  "visualCompliance": "Realistic editorial tech/office photography, modest professional attire, fully covering hijab if women appear, zero 3D cartoon people, and clean faceless English stockQuery prompts.",
+  "brandSpecificNotes": "Strict two-word Arabic spelling 'تيك فيو' (never merge the two words). Canonical contact +90 582 553 52 52 isolated inside <bdi dir=\"ltr\"> and tekviyo.com. Aurora gradient strictly <= 5% frame area (CTA button, progress bar, logo mark only — never full-frame).",
   "visualNotes": [
-    "Dark tech slate canvas (#0B0F19) with crisp emerald (#10B981) focal highlights.",
-    "High-velocity spring motion tailored for AI & cloud engineering audiences.",
-    "Zero letter-spacing on Arabic RTL typography; tabular monospace for metrics."
+    "60-30-10 institutional navy canvas (#071126), elevated slate card (#111F36 / border #293950), and WCAG AA signal cyan (#36D4FF).",
+    "Tajawal Arabic RTL typography locked to letterSpacing: 0px using valid weights [400, 500, 700, 800] only; Inter for EN/TR; JetBrains Mono tabular-nums for metrics, prices, and <bdi dir=\"ltr\"> phone numbers.",
+    "Aurora CTA gradient (linear-gradient(112deg, #0773AB 0%, #1D5ABD 32%, #593BB6 66%, #A72F85 100%)) with #FFFFFF ink (>= 5.19:1) restricted strictly to <= 5% area.",
+    "Zero white box behind logo, zero circular logo crop, zero fuzzy logo glow, and zero tiny slogan inside small lockups."
   ]
 }

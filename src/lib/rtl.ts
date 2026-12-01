@@ -1,6 +1,10 @@
 import type { CSSProperties } from 'react';
 import type { BrandConfig, StyleRules, TextDirection } from '../types';
-import { resolveBrandFontFamily } from './fonts';
+import {
+  isTajawalBrandFont,
+  normalizeTajawalWeight,
+  resolveBrandFontFamily,
+} from './fonts';
 
 export const MIN_HORIZONTAL_PADDING = 64;
 export const DEFAULT_SAFE_TOP = 220;
@@ -35,8 +39,8 @@ export function containsRtlScript(text?: string): boolean {
 
 /**
  * Isolates compound LTR tokens (such as "24.ofis", "@24.ofis", "SEO/GEO",
- * "24/7", "khidmatyar.com", "+93 76 584 3613", "+240") inside RTL strings
- * using Unicode LRI/PDI isolates so they never invert under RTL direction.
+ * "24/7", "khidmatyar.com", "tekviyo.com", "+90 582 553 52 52", "+93 76 584 3613", "+240")
+ * inside RTL strings using Unicode LRI/PDI isolates so they never invert under RTL direction.
  */
 export function formatBidiText(text: string | undefined, dir: TextDirection): string {
   if (typeof text !== 'string' || !text) {
@@ -53,6 +57,8 @@ export function formatBidiText(text: string | undefined, dir: TextDirection): st
 
 /**
  * Enforces strict RTL safety:
+ * - Resolves fontArabic (RTL) or fontLatin (LTR) when configured, falling back to fontFamily
+ * - Clamps Tajawal weights strictly to [400, 500, 700, 800] (zero synthetic 600/750/850/900)
  * - Always applies direction: brand.dir
  * - Strictly locks letterSpacing: '0px' on all RTL text to protect Arabic/Persian ligatures
  */
@@ -61,12 +67,23 @@ export function rtlSafeTextStyle(
   overrides: CSSProperties = {}
 ): CSSProperties {
   const isRtl = brand.dir === 'rtl';
+  const activeConfiguredFont = isRtl
+    ? brand.fontArabic || brand.fontFamily
+    : brand.fontLatin || brand.fontFamily;
+  const normalizedOverrides: CSSProperties =
+    isTajawalBrandFont(activeConfiguredFont) && overrides.fontWeight !== undefined
+      ? { ...overrides, fontWeight: normalizeTajawalWeight(overrides.fontWeight) }
+      : overrides;
 
   return {
-    fontFamily: resolveBrandFontFamily(brand.fontFamily),
+    fontFamily: resolveBrandFontFamily(
+      activeConfiguredFont,
+      brand.fontLatin,
+      brand.fontArabic
+    ),
     direction: brand.dir,
     textAlign: isRtl ? 'right' : 'left',
-    ...overrides,
-    letterSpacing: isRtl ? '0px' : (overrides.letterSpacing ?? '0px'),
+    ...normalizedOverrides,
+    letterSpacing: isRtl ? '0px' : (normalizedOverrides.letterSpacing ?? '0px'),
   };
 }
