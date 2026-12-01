@@ -216,11 +216,65 @@ function validateClientWorkspaces(errors, warnings) {
     );
 
     // Validate style-rules.json safeZones & RTL letterSpacing if specified
-    const rtlRuleSpacing = styleRules?.rtlRules?.letterSpacing ?? styleRules?.captionStyle?.rtlLetterSpacing;
-    if (rtlRuleSpacing !== undefined && rtlRuleSpacing !== '0px') {
-      errors.push(
-        `clients/${slug}/style-rules.json: RTL letterSpacing must be "0px" (got "${rtlRuleSpacing}")`
-      );
+    for (const [spacingLabel, spacingVal] of [
+      [`clients/${slug}/brand.json#letterSpacing`, brand?.letterSpacing],
+      [`clients/${slug}/style-rules.json#rtlLetterSpacing`, styleRules?.rtlLetterSpacing],
+      [`clients/${slug}/style-rules.json#rtlRules.letterSpacing`, styleRules?.rtlRules?.letterSpacing],
+      [
+        `clients/${slug}/style-rules.json#captionStyle.rtlLetterSpacing`,
+        styleRules?.captionStyle?.rtlLetterSpacing,
+      ],
+      [
+        `clients/${slug}/style-rules.json#typographyRules.rtlLetterSpacing`,
+        styleRules?.typographyRules?.rtlLetterSpacing,
+      ],
+    ]) {
+      if (spacingVal !== undefined && brand.dir === 'rtl' && spacingVal !== '0px') {
+        errors.push(`${spacingLabel}: RTL letterSpacing must be "0px" (got "${spacingVal}")`);
+      }
+    }
+
+    if (slug === 'tekviyo') {
+      const mergedArabicForbidden = '\u062a\u064a\u0643\u0641\u064a\u0648';
+      const legacyPhoneForbidden = '+90 551 551 30 04';
+      for (const [fileLabel, filePath] of [
+        ['brand.json', brandFile],
+        ['style-rules.json', styleFile],
+        ['batch.json', batchFile],
+      ]) {
+        const rawText = fs.readFileSync(filePath, 'utf8');
+        if (rawText.includes(mergedArabicForbidden)) {
+          errors.push(
+            `clients/tekviyo/${fileLabel}: forbidden merged Arabic brand spelling detected — must strictly use two words "تيك فيو"`
+          );
+        }
+        if (rawText.includes(legacyPhoneForbidden)) {
+          errors.push(
+            `clients/tekviyo/${fileLabel}: legacy phone "${legacyPhoneForbidden}" detected — must use canonical "+90 582 553 52 52"`
+          );
+        }
+      }
+
+      if (
+        typeof styleRules?.auroraMaxAreaPct === 'number' &&
+        styleRules.auroraMaxAreaPct > 5
+      ) {
+        errors.push(
+          `clients/tekviyo/style-rules.json: auroraMaxAreaPct must be <= 5 (got ${styleRules.auroraMaxAreaPct})`
+        );
+      }
+
+      const allowedWeights = styleRules?.typographyRules?.allowedTajawalWeights;
+      if (Array.isArray(allowedWeights)) {
+        const validTajawalSet = new Set([400, 500, 700, 800]);
+        for (const w of allowedWeights) {
+          if (!validTajawalSet.has(w)) {
+            errors.push(
+              `clients/tekviyo/style-rules.json: invalid Tajawal weight ${w} (only [400, 500, 700, 800] are permitted)`
+            );
+          }
+        }
+      }
     }
 
     // Validate batch.json
@@ -460,42 +514,58 @@ function runHeadlessStillSmokeCheck(errors) {
   fs.mkdirSync(STILLS_DIR, { recursive: true });
   const propsPath = path.join(STILLS_DIR, 'smoke-props.json');
 
+  const tekviyoBrandPath = path.join(CLIENTS_DIR, 'tekviyo', 'brand.json');
+  const tekviyoStylePath = path.join(CLIENTS_DIR, 'tekviyo', 'style-rules.json');
+  const smokeBrand = fs.existsSync(tekviyoBrandPath)
+    ? JSON.parse(fs.readFileSync(tekviyoBrandPath, 'utf8'))
+    : {
+        name: 'Tekviyo | تيك فيو',
+        dir: 'rtl',
+        fontFamily: 'Tajawal',
+        fontArabic: 'Tajawal',
+        fontLatin: 'Inter',
+        fontMono: 'JetBrains Mono',
+        bg: '#071126',
+        surface: '#111F36',
+        border: '#293950',
+        primary: '#36D4FF',
+        accent: '#9766FF',
+        text: '#E8EFFB',
+        mutedText: '#B7C5DA',
+        ctaGradient:
+          'linear-gradient(112deg, #0773AB 0%, #1D5ABD 32%, #593BB6 66%, #A72F85 100%)',
+        ctaTextColor: '#FFFFFF',
+        logoPath: 'logos/logo.png',
+        handle: '@tekviyo',
+      };
+  const smokeStyleRules = fs.existsSync(tekviyoStylePath)
+    ? JSON.parse(fs.readFileSync(tekviyoStylePath, 'utf8'))
+    : {
+        pacing: {
+          style: 'snappy',
+          defaultFps: 60,
+          minSceneSeconds: 0.9,
+          breathingRoomSeconds: 0.5,
+        },
+        safeZones: { top: 220, bottom: 340, horizontal: 72 },
+        transitionStyle: 'spring-cut',
+        captionStyle: {
+          wordsPerChunk: 4,
+          bottomOffset: 340,
+          fontSize: 52,
+          highlightActiveWord: true,
+          rtlLetterSpacing: '0px',
+        },
+      };
+
   const smokeProps = {
     brandSlug: 'tekviyo',
-    brand: {
-      name: 'TEKVIYO',
-      dir: 'rtl',
-      fontFamily: 'Cairo',
-      bg: '#0B0F19',
-      surface: '#151C2C',
-      primary: '#10B981',
-      accent: '#34D399',
-      text: '#F8FAFC',
-      mutedText: '#94A3B8',
-      logoPath: 'logos/logo.png',
-      handle: '@tekviyo',
-    },
-    styleRules: {
-      pacing: {
-        style: 'snappy',
-        defaultFps: 60,
-        minSceneSeconds: 0.9,
-        breathingRoomSeconds: 0.5,
-      },
-      safeZones: { top: 220, bottom: 340, horizontal: 72 },
-      transitionStyle: 'spring-cut',
-      captionStyle: {
-        wordsPerChunk: 4,
-        bottomOffset: 340,
-        fontSize: 52,
-        highlightActiveWord: true,
-        rtlLetterSpacing: '0px',
-      },
-    },
+    brand: smokeBrand,
+    styleRules: smokeStyleRules,
     job: {
       id: 'qa_smoke_001',
       enabled: true,
-      title: 'QA Headless Still Smoke Check',
+      title: 'Tekviyo | تيك فيو — QA Headless Still Smoke Check',
       audio: {
         fallbackSeconds: 4,
       },
@@ -509,9 +579,9 @@ function runHeadlessStillSmokeCheck(errors) {
           type: 'hook',
           weight: 34,
           icon: 'shield-check',
-          badge: 'فحص الجودة السحابي',
-          headline: 'تأكد من سلامة التصميم قبل الرندر',
-          subtext: 'اختبار آلي للخطوط العربية والهوامش الآمنة',
+          badge: 'تيك فيو | حلول رقمية للأعمال',
+          headline: 'نبني حضورك الرقمي وننظّم عملياتك',
+          subtext: 'اختبار آلي لخط Tajawal والهوامش الآمنة',
         },
         {
           type: 'stat',
@@ -520,15 +590,17 @@ function runHeadlessStillSmokeCheck(errors) {
           value: 100,
           suffix: '%',
           label: 'جاهزية خط الإنتاج السحابي',
-          sublabel: 'بدون الحاجة إلى ملفات خارجية',
+          sublabel: 'تباين لوني متوافق مع معايير WCAG AA',
         },
         {
           type: 'cta',
           weight: 33,
           icon: 'rocket',
-          eyebrow: 'TEKVIYO',
-          headline: 'جاهز للرندر المتوازي على GitHub Actions',
-          ctaText: 'ابدأ الدفعة الآن',
+          eyebrow: 'Tekviyo | تيك فيو',
+          headline: 'انطلق بمنظومتك الرقمية المتكاملة',
+          subtext: 'تواصل معنا عبر واتساب: +90 582 553 52 52',
+          ctaText: 'اطلب استشارتك الآن',
+          footerText: 'tekviyo.com  •  +90 582 553 52 52',
         },
       ],
     },
@@ -541,11 +613,11 @@ function runHeadlessStillSmokeCheck(errors) {
       validImages: [],
     },
     captionWords: [
-      { word: 'فحص', start: 0.1, end: 0.45 },
-      { word: 'تلقائي', start: 0.45, end: 0.9 },
-      { word: 'وسريع', start: 0.9, end: 1.4 },
-      { word: 'للخطوط', start: 1.6, end: 2.1 },
-      { word: 'والهوامش', start: 2.1, end: 2.6 },
+      { word: 'تيك', start: 0.1, end: 0.4 },
+      { word: 'فيو', start: 0.4, end: 0.85 },
+      { word: 'تبني', start: 0.85, end: 1.35 },
+      { word: 'حضورك', start: 1.55, end: 2.05 },
+      { word: 'الرقمي', start: 2.05, end: 2.6 },
     ],
   };
 

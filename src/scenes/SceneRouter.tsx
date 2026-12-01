@@ -12,7 +12,7 @@ import {
 import { clientAsset, normalizeAssetPath } from '../lib/assets';
 import { getContrastInk, hexToRgba } from '../lib/color';
 import { DynamicIcon, isSupportedIconName } from '../components/DynamicIcon';
-import { MONO_FONT_FAMILY } from '../lib/fonts';
+import { resolveMonoFontFamily } from '../lib/fonts';
 import { containsRtlScript, formatBidiText, getSafeZones, rtlSafeTextStyle } from '../lib/rtl';
 import type {
   BarChartScene,
@@ -47,6 +47,58 @@ type NormalizedComparisonSide = {
   title: string;
   points: string[];
 };
+
+const PHONE_OR_PRICE_TOKEN_REGEX =
+  /\u2066?(\+\d[\d\s-]{6,}\d|[€$£₺]\s?\d[\d,.\s]*|\d[\d,.]*\s?(?:USD|EUR|TRY|TL|SAR|AED))\u2069?/g;
+
+function renderMonoLtrIsolatedText(
+  text: string | undefined,
+  brand: BrandConfig
+): React.ReactNode {
+  if (!text) {
+    return '';
+  }
+  PHONE_OR_PRICE_TOKEN_REGEX.lastIndex = 0;
+  if (!PHONE_OR_PRICE_TOKEN_REGEX.test(text)) {
+    return text;
+  }
+
+  PHONE_OR_PRICE_TOKEN_REGEX.lastIndex = 0;
+  const monoFont = resolveMonoFontFamily(brand.fontMono);
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let keyIdx = 0;
+
+  while ((match = PHONE_OR_PRICE_TOKEN_REGEX.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const cleanToken = match[1];
+    parts.push(
+      <bdi
+        key={`ltr-mono-${keyIdx++}`}
+        dir="ltr"
+        style={{
+          direction: 'ltr',
+          unicodeBidi: 'isolate',
+          fontFamily: monoFont,
+          fontVariantNumeric: 'tabular-nums',
+          letterSpacing: '0px',
+        }}
+      >
+        {cleanToken}
+      </bdi>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts;
+}
 
 function getSpringConfig(styleRules?: StyleRules) {
   const rawPacing =
@@ -401,7 +453,8 @@ const StatSceneView: React.FC<{
                       lineHeight: 1.15,
                     })
                   : {
-                      fontFamily: MONO_FONT_FAMILY,
+                      fontFamily: resolveMonoFontFamily(brand.fontMono),
+                      fontVariantNumeric: 'tabular-nums',
                       fontSize: 108,
                       fontWeight: 800,
                       color: brand.accent,
@@ -417,7 +470,7 @@ const StatSceneView: React.FC<{
             style={{
               direction: 'ltr',
               unicodeBidi: 'isolate',
-              fontFamily: MONO_FONT_FAMILY,
+              fontFamily: resolveMonoFontFamily(brand.fontMono),
               fontVariantNumeric: 'tabular-nums',
               fontSize: 168,
               fontWeight: 800,
@@ -441,7 +494,8 @@ const StatSceneView: React.FC<{
                       lineHeight: 1.15,
                     })
                   : {
-                      fontFamily: MONO_FONT_FAMILY,
+                      fontFamily: resolveMonoFontFamily(brand.fontMono),
+                      fontVariantNumeric: 'tabular-nums',
                       fontSize: 108,
                       fontWeight: 800,
                       color: brand.accent,
@@ -1173,7 +1227,7 @@ const UiCardSceneView: React.FC<{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontFamily: MONO_FONT_FAMILY,
+                fontFamily: resolveMonoFontFamily(brand.fontMono),
                 fontSize: 28,
                 fontWeight: 800,
                 flexShrink: 0,
@@ -1307,7 +1361,7 @@ const UiCardSceneView: React.FC<{
                         lineHeight: 1.32,
                       })}
                     >
-                      {item.title}
+                      {renderMonoLtrIsolatedText(item.title, brand)}
                     </span>
                     {item.detail ? (
                       <span
@@ -1318,7 +1372,7 @@ const UiCardSceneView: React.FC<{
                           lineHeight: 1.35,
                         })}
                       >
-                        {item.detail}
+                        {renderMonoLtrIsolatedText(item.detail, brand)}
                       </span>
                     ) : null}
                   </div>
@@ -1366,7 +1420,9 @@ const CtaSceneView: React.FC<{
 
   const pulse = 1 + Math.sin((frame / fps) * Math.PI * 2.2) * 0.025;
   const showLogo = Boolean(resolvedAssets?.hasLogo && brand.logoPath);
-  const ctaInk = getContrastInk(brand.primary);
+  const ctaInk = brand.ctaTextColor ?? getContrastInk(brand.primary);
+  const ctaBackground =
+    brand.ctaGradient ?? `linear-gradient(135deg, ${brand.primary}, ${brand.accent})`;
   const hasCtaIcon = isSupportedIconName(scene.icon);
 
   return (
@@ -1388,7 +1444,7 @@ const CtaSceneView: React.FC<{
               padding: 20,
               borderRadius: 32,
               backgroundColor: hexToRgba(brand.surface, 0.9),
-              border: `1.5px solid ${hexToRgba(brand.primary, 0.35)}`,
+              border: `1.5px solid ${brand.border ?? hexToRgba(brand.primary, 0.35)}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -1455,7 +1511,7 @@ const CtaSceneView: React.FC<{
               transform: headlineMotion.transform,
             }}
           >
-            {scene.subtext}
+            {renderMonoLtrIsolatedText(scene.subtext, brand)}
           </p>
         ) : null}
 
@@ -1467,8 +1523,8 @@ const CtaSceneView: React.FC<{
               transform: `${pillMotion.transform} scale(${pulse})`,
               padding: '28px 64px',
               borderRadius: 999,
-              background: `linear-gradient(135deg, ${brand.primary}, ${brand.accent})`,
-              boxShadow: `0 20px 56px ${hexToRgba(brand.primary, 0.42)}`,
+              background: ctaBackground,
+              boxShadow: `0 20px 56px ${hexToRgba(brand.primary, 0.36)}`,
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -1495,7 +1551,7 @@ const CtaSceneView: React.FC<{
         {scene.footerText || brand.handle ? (
           (() => {
             const footer = scene.footerText ?? brand.handle ?? '';
-            const isHandle = footer.trim().startsWith('@');
+            const isPureLtr = !containsRtlScript(footer);
             return (
               <span
                 style={{
@@ -1506,12 +1562,12 @@ const CtaSceneView: React.FC<{
                     color: brand.mutedText ?? hexToRgba(brand.text, 0.65),
                     lineHeight: 1.2,
                   }),
-                  direction: isHandle ? 'ltr' : brand.dir,
-                  unicodeBidi: isHandle ? 'isolate' : undefined,
+                  direction: isPureLtr ? 'ltr' : brand.dir,
+                  unicodeBidi: isPureLtr ? 'isolate' : undefined,
                   opacity: pillMotion.opacity,
                 }}
               >
-                {footer}
+                {renderMonoLtrIsolatedText(footer, brand)}
               </span>
             );
           })()
@@ -1572,7 +1628,7 @@ const WhatsappChatSceneView: React.FC<{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontFamily: MONO_FONT_FAMILY,
+                fontFamily: resolveMonoFontFamily(brand.fontMono),
                 fontSize: 30,
                 fontWeight: 800,
                 flexShrink: 0,
@@ -1622,7 +1678,8 @@ const WhatsappChatSceneView: React.FC<{
               borderRadius: 999,
               backgroundColor: hexToRgba(brand.primary, 0.14),
               border: `1px solid ${hexToRgba(brand.primary, 0.4)}`,
-              fontFamily: MONO_FONT_FAMILY,
+              fontFamily: resolveMonoFontFamily(brand.fontMono),
+              fontVariantNumeric: 'tabular-nums',
               fontSize: 22,
               fontWeight: 700,
               color: brand.primary,
@@ -1696,7 +1753,7 @@ const WhatsappChatSceneView: React.FC<{
                     lineHeight: 1.42,
                   })}
                 >
-                  {msg?.text ?? ''}
+                  {renderMonoLtrIsolatedText(msg?.text, brand)}
                 </span>
 
                 <div
@@ -1711,7 +1768,8 @@ const WhatsappChatSceneView: React.FC<{
                   {msg?.time ? (
                     <span
                       style={{
-                        fontFamily: MONO_FONT_FAMILY,
+                        fontFamily: resolveMonoFontFamily(brand.fontMono),
+                        fontVariantNumeric: 'tabular-nums',
                         fontSize: 20,
                         fontWeight: 600,
                         color: isBot
@@ -1845,7 +1903,7 @@ const BarChartSceneView: React.FC<{
                     style={{
                       direction: 'ltr',
                       unicodeBidi: 'isolate',
-                      fontFamily: MONO_FONT_FAMILY,
+                      fontFamily: resolveMonoFontFamily(brand.fontMono),
                       fontVariantNumeric: 'tabular-nums',
                       fontSize: 34,
                       fontWeight: 800,
@@ -2026,7 +2084,7 @@ const TimelineStepsSceneView: React.FC<{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontFamily: MONO_FONT_FAMILY,
+                    fontFamily: resolveMonoFontFamily(brand.fontMono),
                     fontVariantNumeric: 'tabular-nums',
                     fontSize: 30,
                     fontWeight: 800,

@@ -16,7 +16,7 @@ video-factory/
 │   │   ├── images/.gitkeep       # Ken Burns still images (.png/.jpg/.jpeg/.webp gitignored)
 │   │   ├── broll/.gitkeep        # B-roll clips (.mp4 gitignored)
 │   │   └── sfx/.gitkeep          # Optional transition SFX (e.g. sfx/whoosh.mp3, gitignored)
-│   ├── tekviyo/                  # TEKVIYO (@tekviyo) — dark tech (#0B0F19) + emerald (#10B981), RTL Cairo
+│   ├── tekviyo/                  # Tekviyo | تيك فيو (@tekviyo) — institutional navy (#071126) + signal cyan (#36D4FF), RTL Tajawal
 │   ├── 24ofis/                   # 24.ofis (@24.ofis) — navy (#0F172A) + amber (#F59E0B), RTL Cairo
 │   ├── 24wats/                   # 24wats (@24wats) — deep green (#071A12) + WhatsApp green (#25D366), RTL Cairo
 │   └── khidmatyar/               # خدمت يار | KHIDMATYAR (@khidmatyar) — emerald (#071A12), ivory (#F7F6F2), <=5% gold (#D4AF37), Vazirmatn/Cairo
@@ -30,7 +30,7 @@ video-factory/
 │   ├── scenes/
 │   │   └── SceneRouter.tsx       # 7 Lego scenes: hook, stat, broll_text, image_text, comparison, ui_card, cta
 │   └── lib/
-│       ├── fonts.ts              # Module-scope Google Fonts (Cairo, Vazirmatn, Inter, JetBrainsMono)
+│       ├── fonts.ts              # Module-scope Google Fonts (Cairo, Vazirmatn, Tajawal, Inter, JetBrainsMono)
 │       ├── assets.ts             # Forward-slash clientAsset() resolver
 │       ├── rtl.ts                # Strict RTL safety (letterSpacing: 0px, safe zones >= 64px)
 │       ├── timing.ts             # Proportional weight-based frame allocator (zero black frames)

@@ -1,5 +1,36 @@
 export type TextDirection = 'rtl' | 'ltr';
 
+export type BrandTierBadges = {
+  START: string;
+  BUSINESS: string;
+  ENTERPRISE: string;
+};
+
+export type BrandPaletteTokens = {
+  canvasBg?: string;
+  darkSurface?: string;
+  reelCoverBg?: string;
+  directOfferBg?: string;
+  elevatedSurface?: string;
+  border?: string;
+  iceWhiteText?: string;
+  mutedText?: string;
+  signalDark?: string;
+  signalLightText?: string;
+  signalLightGraphic?: string;
+  violetDark?: string;
+  violetLight?: string;
+  reelCampaignPurple?: string;
+  ctaAuroraGradient?: string;
+  ctaText?: string;
+  whatsappActionGreen?: string;
+  tierBadges?: BrandTierBadges;
+  calmPurpleCampaign?: {
+    base: string;
+    accent: string;
+  };
+};
+
 export type BrandConfig = {
   name: string;
   dir: TextDirection;
@@ -12,6 +43,24 @@ export type BrandConfig = {
   logoPath: string;
   mutedText?: string;
   handle?: string;
+  arabicName?: string;
+  copyName?: string;
+  logoWordmark?: string;
+  bilingualName?: string;
+  domain?: string;
+  phone?: string;
+  whatsapp?: string;
+  taglineAr?: string;
+  descriptorAr?: string;
+  fontArabic?: string;
+  fontLatin?: string;
+  fontMono?: string;
+  letterSpacing?: string;
+  border?: string;
+  ctaGradient?: string;
+  ctaTextColor?: string;
+  whatsappGreen?: string;
+  palette?: BrandPaletteTokens;
 };
 
 export type StylePacingConfig = {
@@ -30,14 +79,48 @@ export type StyleSafeZonesConfig = {
   horizontalPx?: number;
 };
 
+export type StylePresetConfig = {
+  description?: string;
+  canvasBg: string;
+  coverBg?: string;
+  darkSurface?: string;
+  elevatedSurface?: string;
+  border?: string;
+  primarySignal?: string;
+  controlledViolet?: string;
+  campaignPurple?: string;
+  campaignPurpleHighlight?: string;
+  accent?: string;
+  signalText?: string;
+  signalGraphic?: string;
+  violetText?: string;
+  text?: string;
+  mutedText?: string;
+};
+
 export type StyleRules = {
   pacing?: string | StylePacingConfig;
   maxWordsPerHeadline?: number;
   safeZones?: StyleSafeZonesConfig;
   transitionStyle?: 'spring-cut' | 'slide-up' | 'fade-scale';
+  rtlLetterSpacing?: '0px';
   rtlRules?: {
     letterSpacing?: string;
     noIconRotation?: boolean;
+    arabicBrandSpelling?: string;
+    requireTwoWordArabicName?: boolean;
+    ltrIsolationTag?: string;
+    canonicalPhoneLtr?: string;
+    canonicalDomainLtr?: string;
+  };
+  typographyRules?: {
+    arabicFont?: string;
+    allowedTajawalWeights?: number[];
+    forbidSyntheticWeights?: boolean;
+    latinFont?: string;
+    monoFont?: string;
+    numericVariant?: string;
+    rtlLetterSpacing?: '0px';
   };
   captionStyle?: {
     wordsPerChunk?: number;
@@ -46,7 +129,23 @@ export type StyleRules = {
     highlightActiveWord?: boolean;
     rtlLetterSpacing?: '0px';
   };
+  auroraMaxAreaPct?: number;
+  auroraAllowedTargets?: string[];
+  forbidFullFrameAurora?: boolean;
+  noWhiteBoxBehindLogo?: boolean;
+  noTinySloganInSmallLockups?: boolean;
+  noCircularLogoCrop?: boolean;
+  noFuzzyLogoGlow?: boolean;
   accentMaxUsagePercent?: number;
+  visualModestyRules?: {
+    photographyStyle?: string;
+    attire?: string;
+    hijabStandard?: string;
+    forbid3dCartoonPeople?: boolean;
+    stockQueryLanguage?: string;
+    preferFacelessWorkspace?: boolean;
+  };
+  visualPresets?: Record<string, StylePresetConfig>;
   visualNotes?: string[];
   visualCompliance?: string;
   brandSpecificNotes?: string;
