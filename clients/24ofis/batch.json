@@ -1,77 +1,85 @@
 {
-  "settings": {
-    "fps": 60,
-    "width": 1080,
-    "height": 1920,
-    "skipExisting": true,
-    "defaultLanguage": "ar"
-  },
+  "client": "24ofis",
   "videos": [
     {
-      "id": "demo_001",
-      "enabled": false,
-      "title": "24.ofis Agency Overview Demo",
-      "caption": "24.ofis شريكك المتكامل في الترجمة المحلفة، تأسيس الشركات، تصميم المواقع، وتحسين الظهور SEO/GEO. #24ofis #BusinessSetup #SEO",
+      "id": "investor_residency_01",
+      "enabled": true,
+      "title": "الإقامة الاستثمارية الجديدة في تركيا 2026",
       "audio": {
-        "voicePath": "audio/demo_001.wav",
-        "bgmPath": "audio/bgm.mp3",
-        "bgmVolume": 0.14,
-        "transitionSfxPath": "sfx/whoosh.mp3",
-        "fallbackSeconds": 4
+        "voicePath": "audio/investor_residency_01.wav",
+        "bgmPath": "audio/bgm_corporate.mp3",
+        "fallbackSeconds": 34
       },
       "captions": {
         "enabled": true,
-        "language": "ar",
-        "wordsPerChunk": 4
+        "language": "ar"
       },
       "scenes": [
         {
           "type": "hook",
-          "weight": 1,
-          "badge": "24.ofis | حلول الأعمال المتكاملة",
-          "headline": "من تأسيس شركتك إلى تصدّر نتائج البحث",
-          "subtext": "ترجمة محلفة، تأسيس شركات، مواقع احترافية، و SEO / GEO"
-        },
-        {
-          "type": "image_text",
-          "weight": 1,
-          "imagePath": "images/demo_001.jpg",
-          "zoom": "in",
-          "tag": "خدمات تحت سقف واحد",
-          "headline": "كل ما يحتاجه مشروعك للانطلاق بثقة",
-          "subtext": "إجراءات قانونية دقيقة وحضور رقمي يصنع الفرق"
+          "weight": 14,
+          "icon": "landmark",
+          "headline": "تركيا تطلق إقامة استثمارية جديدة!",
+          "subheadline": "بدون شراء عقار.. ولمدة تصل إلى 5 سنوات"
         },
         {
           "type": "comparison",
-          "weight": 1,
-          "eyebrow": "لماذا 24.ofis؟",
-          "headline": "اختصر الوقت والجهد",
-          "before": {
-            "label": "الطريقة التقليدية",
-            "title": "جهات متفرقة وتأخير",
-            "points": [
-              "تشتت بين مكاتب الترجمة والتأسيس",
-              "موقع ضعيف بلا ظهور في البحث والذكاء الاصطناعي"
-            ]
-          },
-          "after": {
-            "label": "مع 24.ofis",
-            "title": "شريك واحد متكامل",
-            "points": [
-              "ترجمة محلفة وتأسيس شركات بسلاسة",
-              "مواقع سريعة متصدرة في SEO و GEO"
-            ]
-          }
+          "weight": 22,
+          "headline": "اختر المسار الأنسب لك",
+          "leftTitle": "150,000 دولار",
+          "leftPoints": [
+            "إقامة لمدة 3 سنوات",
+            "الاحتفاظ بالاستثمار 18 شهراً",
+            "تشمل الزوجة والأبناء"
+          ],
+          "rightTitle": "200,000 دولار",
+          "rightPoints": [
+            "إقامة لمدة 5 سنوات",
+            "الاحتفاظ بالاستثمار 30 شهراً",
+            "تشمل الزوجة والأبناء"
+          ]
+        },
+        {
+          "type": "image_text",
+          "weight": 18,
+          "imagePath": "images/istanbul_finance_tower.jpg",
+          "stockQuery": "istanbul modern financial district skyscrapers night vertical",
+          "stockOrientation": "portrait",
+          "icon": "wallet",
+          "headline": "4 قنوات مالية معتمدة فقط",
+          "subheadline": "وديعة بنكية، سندات، صناديق استثمار، أو تقاعد خاص"
+        },
+        {
+          "type": "ui_card",
+          "weight": 18,
+          "icon": "users",
+          "headline": "نقاط مهمة قبل التقديم",
+          "items": [
+            "تشمل الزوج/الزوجة والأبناء القاصرين",
+            "لا تؤهل للجنسية التركية الاستثنائية",
+            "لا تمنح إذن عمل داخل تركيا"
+          ]
+        },
+        {
+          "type": "broll_text",
+          "weight": 14,
+          "brollPath": "broll/legal_consultation_office.mp4",
+          "stockQuery": "dark modern office desk signing contract vertical",
+          "stockOrientation": "portrait",
+          "icon": "file-check",
+          "headline": "ملفك القانوني بدون أخطاء",
+          "subheadline": "الترجمة المحلفة، التصديق، والاستشارة تحت سقف واحد"
         },
         {
           "type": "cta",
-          "weight": 1,
-          "eyebrow": "24.ofis",
-          "headline": "ابدأ مشروعك بخطوات واضحة اليوم",
-          "subtext": "تواصل معنا لاستشارة سريعة حول خدماتنا",
-          "ctaText": "احجز استشارتك الآن"
+          "weight": 14,
+          "icon": "message-circle",
+          "headline": "احجز استشارتك القانونية اليوم",
+          "subheadline": "24 أوفيس — دليلك الموثوق في إسطنبول",
+          "ctaText": "consult.24ofis.com"
         }
-      ]
+      ],
+      "socialCaption": "قرار رئاسي جديد في تركيا (رقم 11994) يفتح باب الإقامة الاستثمارية عبر الأدوات المالية فقط بدون شراء عقار! 🇹🇷\n\n📌 المسار الأول: 150,000$ ← إقامة 3 سنوات (احتفاظ 18 شهراً).\n📌 المسار الثاني: 200,000$ ← إقامة 5 سنوات (احتفاظ 30 شهراً).\n\nالقنوات المعتمدة: وديعة بنكية، سندات حكومية، صناديق استثمار، أو نظام التقاعد الخاص BES، وتشمل العائلة بالكامل (لا تمنح الجنسية ولا إذن عمل).\n\nهل تفكر بالاستفادة من المسار الجديد وتحتاج لترتيب أوراقك وترجمتها وتصديقها بشكل قانوني سليم؟ تواصل مع فريق 24 أوفيس عبر الرابط في البايو أو اكتب «استشارة» في التعليقات.\n\n#الإقامة_الاستثمارية #تركيا #إسطنبول #الإقامة_في_تركيا #استثمار_تركيا #24أوفيس #استشارات_قانونية #ترجمة_محلفة"
     }
   ]
 }
