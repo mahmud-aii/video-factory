@@ -13,7 +13,7 @@ import { clientAsset, normalizeAssetPath } from '../lib/assets';
 import { getContrastInk, hexToRgba } from '../lib/color';
 import { DynamicIcon, isSupportedIconName } from '../components/DynamicIcon';
 import { resolveMonoFontFamily } from '../lib/fonts';
-import { containsRtlScript, formatBidiText, getSafeZones, rtlSafeTextStyle } from '../lib/rtl';
+import { containsRtlScript, formatBidiText, rtlSafeTextStyle } from '../lib/rtl';
 import type {
   BarChartScene,
   BrandConfig,
@@ -32,6 +32,25 @@ import type {
   UiCardScene,
   WhatsappChatScene,
 } from '../types';
+import { FeatureChecklistSceneView } from './FeatureChecklistScene';
+import { MetricGridSceneView } from './MetricGridScene';
+import { ProcessFlowSceneView } from './ProcessFlowScene';
+import { QuoteSpotlightSceneView } from './QuoteSpotlightScene';
+import { SplitRevealSceneView } from './SplitRevealScene';
+import {
+  SafeStage,
+  getSpringConfig,
+  renderMonoLtrIsolatedText,
+  useEntrance,
+} from './sceneShared';
+
+export {
+  FeatureChecklistSceneView,
+  MetricGridSceneView,
+  ProcessFlowSceneView,
+  QuoteSpotlightSceneView,
+  SplitRevealSceneView,
+};
 
 export type SceneRouterProps = {
   scene: SceneItem;
@@ -47,99 +66,6 @@ type NormalizedComparisonSide = {
   title: string;
   points: string[];
 };
-
-const PHONE_OR_PRICE_TOKEN_REGEX =
-  /\u2066?(\+\d[\d\s-]{6,}\d|[€$£₺]\s?\d[\d,.\s]*|\d[\d,.]*\s?(?:USD|EUR|TRY|TL|SAR|AED))\u2069?/g;
-
-function renderMonoLtrIsolatedText(
-  text: string | undefined,
-  brand: BrandConfig
-): React.ReactNode {
-  if (!text) {
-    return '';
-  }
-  PHONE_OR_PRICE_TOKEN_REGEX.lastIndex = 0;
-  if (!PHONE_OR_PRICE_TOKEN_REGEX.test(text)) {
-    return text;
-  }
-
-  PHONE_OR_PRICE_TOKEN_REGEX.lastIndex = 0;
-  const monoFont = resolveMonoFontFamily(brand.fontMono);
-  const parts: React.ReactNode[] = [];
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-  let keyIdx = 0;
-
-  while ((match = PHONE_OR_PRICE_TOKEN_REGEX.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      parts.push(text.slice(lastIndex, match.index));
-    }
-    const cleanToken = match[1];
-    parts.push(
-      <bdi
-        key={`ltr-mono-${keyIdx++}`}
-        dir="ltr"
-        style={{
-          direction: 'ltr',
-          unicodeBidi: 'isolate',
-          fontFamily: monoFont,
-          fontVariantNumeric: 'tabular-nums',
-          letterSpacing: '0px',
-        }}
-      >
-        {cleanToken}
-      </bdi>
-    );
-    lastIndex = match.index + match[0].length;
-  }
-
-  if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
-  }
-
-  return parts;
-}
-
-function getSpringConfig(styleRules?: StyleRules) {
-  const rawPacing =
-    typeof styleRules?.pacing === 'string'
-      ? styleRules.pacing
-      : styleRules?.pacing?.style ?? 'snappy';
-  const pacing = rawPacing.toLowerCase();
-
-  if (pacing.includes('editorial') || pacing.includes('calm')) {
-    return { damping: 22, stiffness: 130, mass: 0.85 };
-  }
-  if (pacing.includes('balanced')) {
-    return { damping: 18, stiffness: 170, mass: 0.75 };
-  }
-  return { damping: 16, stiffness: 220, mass: 0.65 };
-}
-
-function useEntrance(delayFrames: number, styleRules?: StyleRules) {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const progress = spring({
-    frame: Math.max(0, frame - delayFrames),
-    fps,
-    config: getSpringConfig(styleRules),
-  });
-
-  const transition = styleRules?.transitionStyle ?? 'spring-cut';
-  const translateY =
-    transition === 'fade-scale'
-      ? interpolate(progress, [0, 1], [18, 0])
-      : interpolate(progress, [0, 1], [44, 0]);
-  const scale =
-    transition === 'fade-scale'
-      ? interpolate(progress, [0, 1], [0.94, 1])
-      : interpolate(progress, [0, 1], [0.97, 1]);
-  const opacity = interpolate(progress, [0, 0.45, 1], [0, 0.9, 1], {
-    extrapolateRight: 'clamp',
-  });
-
-  return { progress, opacity, transform: `translateY(${translateY}px) scale(${scale})` };
-}
 
 function sanitizeStringList(list?: unknown): string[] {
   if (!Array.isArray(list)) {
@@ -190,32 +116,6 @@ function normalizeComparisonSides(scene: ComparisonScene): {
   );
   return { before, after };
 }
-
-const SafeStage: React.FC<{
-  brand: BrandConfig;
-  styleRules?: StyleRules;
-  children: React.ReactNode;
-}> = ({ brand, styleRules, children }) => {
-  const safeZones = getSafeZones(styleRules);
-
-  return (
-    <AbsoluteFill
-      style={{
-        paddingTop: safeZones.top,
-        paddingBottom: safeZones.bottom,
-        paddingLeft: safeZones.horizontal,
-        paddingRight: safeZones.horizontal,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'stretch',
-        direction: brand.dir,
-      }}
-    >
-      {children}
-    </AbsoluteFill>
-  );
-};
 
 const HookSceneView: React.FC<{
   scene: HookScene;
@@ -2281,6 +2181,62 @@ function formatSceneForBidi(scene: SceneItem, dir: BrandConfig['dir']): SceneIte
         ctaText: f(scene?.ctaText),
         footerText: fo(scene?.footerText),
       };
+    case 'metric_grid':
+      return {
+        ...scene,
+        title: f(scene?.title),
+        badge: fo(scene?.badge),
+        metrics: Array.isArray(scene?.metrics)
+          ? scene.metrics.map((metric) => ({
+              ...metric,
+              prefix: fo(metric?.prefix),
+              suffix: fo(metric?.suffix),
+              label: f(metric?.label),
+            }))
+          : [],
+      };
+    case 'process_flow':
+      return {
+        ...scene,
+        title: f(scene?.title),
+        badge: fo(scene?.badge),
+        nodes: Array.isArray(scene?.nodes)
+          ? scene.nodes.map((node) => ({
+              ...node,
+              label: f(node?.label),
+              detail: fo(node?.detail),
+            }))
+          : [],
+      };
+    case 'quote_spotlight':
+      return {
+        ...scene,
+        quote: f(scene?.quote),
+        author: f(scene?.author),
+        role: fo(scene?.role),
+      };
+    case 'split_reveal':
+      return {
+        ...scene,
+        title: fo(scene?.title),
+        beforeLabel: f(scene?.beforeLabel),
+        beforeText: f(scene?.beforeText),
+        afterLabel: f(scene?.afterLabel),
+        afterText: f(scene?.afterText),
+      };
+    case 'feature_checklist':
+      return {
+        ...scene,
+        title: f(scene?.title),
+        badge: fo(scene?.badge),
+        items: Array.isArray(scene?.items)
+          ? scene.items.map((item) => ({
+              ...item,
+              text: f(item?.text),
+              subtext: fo(item?.subtext),
+            }))
+          : [],
+      };
     default: {
       const exhaustiveCheck: never = scene;
       return exhaustiveCheck;
@@ -2352,6 +2308,37 @@ export const SceneRouter: React.FC<SceneRouterProps> = ({
           resolvedAssets={resolvedAssets}
         />
       );
+    case 'metric_grid':
+      return (
+        <MetricGridSceneView
+          scene={scene}
+          brand={brand}
+          styleRules={styleRules}
+          durationInFrames={durationInFrames}
+        />
+      );
+    case 'process_flow':
+      return (
+        <ProcessFlowSceneView
+          scene={scene}
+          brand={brand}
+          styleRules={styleRules}
+          durationInFrames={durationInFrames}
+        />
+      );
+    case 'quote_spotlight':
+      return <QuoteSpotlightSceneView scene={scene} brand={brand} styleRules={styleRules} />;
+    case 'split_reveal':
+      return (
+        <SplitRevealSceneView
+          scene={scene}
+          brand={brand}
+          styleRules={styleRules}
+          durationInFrames={durationInFrames}
+        />
+      );
+    case 'feature_checklist':
+      return <FeatureChecklistSceneView scene={scene} brand={brand} styleRules={styleRules} />;
     default: {
       const exhaustiveCheck: never = scene;
       return exhaustiveCheck;

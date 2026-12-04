@@ -86,6 +86,225 @@
           "ctaText": "khidmatyar.com | +93 76 584 3613"
         }
       ]
+    },
+    {
+      "id": "auto_lego_01_verified_directory",
+      "enabled": true,
+      "title": "خدمت يار | KHIDMATYAR — الدليل الموثق للمؤسسات المعتمدة",
+      "caption": "البحث عن مستشفى موثوق، جامعة معتمدة، أو شركة رسمية أصبح أسهل وأسرع مع بوابة خدمت يار. دليل موثق يغطي 34 ولاية و12 قطاعاً حيوياً بـ 5 لغات لخدمة الجميع بموثوقية تامة.\n\nتصفح الدليل عبر khidmatyar.com أو تواصل عبر واتساب: +93 76 584 3613\n\n#خدمت_يار #KHIDMATYAR #دليل_الخدمات #مؤسسات_موثوقة #أفغانستان",
+      "audio": {
+        "voicePath": "",
+        "bgmPath": "",
+        "fallbackSeconds": 16
+      },
+      "captions": {
+        "enabled": false
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "weight": 15,
+          "icon": "shield-check",
+          "badge": "خدمت يار | الدليل الوطني الموثوق",
+          "headline": "اعثر على المؤسسات الموثوقة خلال ثوانٍ",
+          "subtext": "مستشفيات، جامعات، وشركات معتمدة ببيانات دقيقة"
+        },
+        {
+          "type": "split_reveal",
+          "weight": 18,
+          "icon": "search",
+          "beforeLabel": "البحث العشوائي",
+          "beforeText": "أرقام غير فعالة وعناوين قديمة ومعلومات غير موثقة",
+          "afterLabel": "بوابة خدمت يار",
+          "afterText": "جهات معتمدة، عناوين دقيقة، وأرقام تواصل مباشرة"
+        },
+        {
+          "type": "metric_grid",
+          "weight": 19,
+          "icon": "compass",
+          "badge": "تغطية وطنية شاملة",
+          "title": "شبكة خدمت يار في أرقام",
+          "metrics": [
+            {
+              "value": 34,
+              "label": "ولاية مشمولة بالتغطية المباشرة",
+              "icon": "map-pin",
+              "highlight": true
+            },
+            {
+              "value": 12,
+              "label": "قطاعاً خدمياً وطبياً وتعليمياً",
+              "icon": "layers"
+            },
+            {
+              "value": 240,
+              "prefix": "+",
+              "label": "مؤسسة معتمدة وموثقة رسمياً",
+              "icon": "badge-check"
+            },
+            {
+              "value": 5,
+              "label": "لغات مدعومة لسهولة الوصول",
+              "icon": "globe"
+            }
+          ]
+        },
+        {
+          "type": "feature_checklist",
+          "weight": 18,
+          "icon": "badge-check",
+          "title": "لماذا يثق الجمهور ببوابة خدمت يار؟",
+          "items": [
+            {
+              "text": "مراجعة وتدقيق بيانات كل مؤسسة قبل النشر",
+              "subtext": "حماية المستخدم من الأرقام والصفحات الوهمية",
+              "icon": "shield-check"
+            },
+            {
+              "text": "تصنيف واضح للمستشفيات والجامعات والشركات",
+              "subtext": "بحث سريع حسب الولاية والتخصص",
+              "icon": "heart-pulse"
+            },
+            {
+              "text": "وصول مجاني ومباشر على مدار الساعة",
+              "subtext": "واجهة واضحة تدعم الدري والباشتو والعربية",
+              "icon": "globe"
+            }
+          ]
+        },
+        {
+          "type": "bar_chart",
+          "weight": 15,
+          "title": "سرعة الوصول إلى الجهة المعتمدة",
+          "bars": [
+            {
+              "label": "سؤال تقليدي وبحث متفرق",
+              "value": 30,
+              "displayValue": "ساعات"
+            },
+            {
+              "label": "البحث الموثق عبر خدمت يار",
+              "value": 96,
+              "displayValue": "ثوانٍ",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "weight": 15,
+          "icon": "compass",
+          "eyebrow": "خدمت يار | KHIDMATYAR",
+          "headline": "ابحث بثقة وتواصل مع الجهات المعتمدة",
+          "subtext": "متاح الآن مجاناً عبر khidmatyar.com",
+          "ctaText": "تصفح دليل خدمت يار الآن",
+          "footerText": "khidmatyar.com  •  +93 76 584 3613"
+        }
+      ]
+    },
+    {
+      "id": "auto_lego_02_register_entity",
+      "enabled": true,
+      "title": "خدمت يار | KHIDMATYAR — التوثيق الرسمي للمؤسسات والشركات",
+      "caption": "هل تدير مستشفى، مؤسسة تعليمية، أو شركة معتمدة؟ سجّل مؤسستك رسمياً في دليل خدمت يار لتمكين العملاء والمراجعين في 34 ولاية من الوصول إلى بياناتك الصحيحة بكل ثقة.\n\nسجّل مؤسستك عبر khidmatyar.com أو واتساب: +93 76 584 3613\n\n#خدمت_يار #KHIDMATYAR #توثيق_المؤسسات #الأعمال_المعتمدة #خدمات_موثوقة",
+      "audio": {
+        "voicePath": "",
+        "bgmPath": "",
+        "fallbackSeconds": 16
+      },
+      "captions": {
+        "enabled": false
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "weight": 15,
+          "icon": "building-2",
+          "badge": "خدمت يار | بوابة المؤسسات الرسمية",
+          "headline": "وثّق حضور مؤسستك أمام آلاف الباحثين يومياً",
+          "subtext": "اعتماد رسمي للشركات والمراكز الطبية والتعليمية"
+        },
+        {
+          "type": "process_flow",
+          "weight": 21,
+          "icon": "file-check",
+          "badge": "تسجيل منظم ومجاني",
+          "title": "خطوات اعتماد مؤسستك في خدمت يار",
+          "nodes": [
+            {
+              "label": "إرسال بيانات المؤسسة والعنوان الرسمي",
+              "detail": "تحديد القطاع والولاية وأرقام التواصل الفعالة",
+              "icon": "building-2"
+            },
+            {
+              "label": "مراجعة الوثائق والتحقق من الموثوقية",
+              "detail": "تدقيق مختص لضمان جودة الدليل الوطني",
+              "icon": "shield-check"
+            },
+            {
+              "label": "تفعيل الملف الموثق بـ 5 لغات",
+              "detail": "ظهور مباشر للباحثين في 34 ولاية",
+              "icon": "badge-check"
+            }
+          ]
+        },
+        {
+          "type": "quote_spotlight",
+          "weight": 18,
+          "icon": "award",
+          "rating": 5,
+          "quote": "وجود المؤسسة في دليل وطني موثق يبني الثقة الفورية ويختصر طريق الوصول إلى المراجعين",
+          "author": "فريق التوثيق والجودة",
+          "role": "خدمت يار | KHIDMATYAR"
+        },
+        {
+          "type": "whatsapp_chat",
+          "weight": 16,
+          "contactName": "مكتب توثيق خدمت يار",
+          "messages": [
+            {
+              "sender": "client",
+              "text": "نرغب بتوثيق مركزنا الطبي وإدراج فروعنا المعتمدة",
+              "time": "09:30"
+            },
+            {
+              "sender": "bot",
+              "text": "مرحباً بكم، تم استلام البيانات وجارٍ تفعيل شارة التوثيق",
+              "time": "09:31"
+            }
+          ]
+        },
+        {
+          "type": "feature_checklist",
+          "weight": 15,
+          "icon": "check-circle",
+          "title": "مزايا الملف الموثق لمؤسستك",
+          "items": [
+            {
+              "text": "شارة اعتماد رسمية تعزز ثقة الجمهور",
+              "icon": "badge-check"
+            },
+            {
+              "text": "عرض العنوان وأرقام التواصل وساعات العمل",
+              "icon": "map-pin"
+            },
+            {
+              "text": "ظهور متعدد اللغات للمراجعين والشركاء",
+              "icon": "globe"
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "weight": 15,
+          "icon": "phone",
+          "eyebrow": "خدمت يار | KHIDMATYAR",
+          "headline": "سجّل مؤسستك المعتمدة مجاناً اليوم",
+          "subtext": "واتساب التوثيق المباشر: +93 76 584 3613",
+          "ctaText": "ابدأ التسجيل عبر khidmatyar.com",
+          "footerText": "khidmatyar.com  •  @khidmatyar"
+        }
+      ]
     }
   ]
 }
