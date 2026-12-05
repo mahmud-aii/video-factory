@@ -1713,10 +1713,13 @@ const BarChartSceneView: React.FC<{
   const isRtl = brand.dir === 'rtl';
 
   const bars = (Array.isArray(scene.bars) ? scene.bars : []).slice(0, 5);
-  const maxVal = Math.max(
-    1,
-    ...bars.map((b) => (typeof b?.value === 'number' && Number.isFinite(b.value) ? Math.max(0, b.value) : 0))
+  const rawMaxVal = Math.max(
+    0,
+    ...bars.map((b) =>
+      typeof b?.value === 'number' && Number.isFinite(b.value) ? Math.max(0, b.value) : 0
+    )
   );
+  const maxVal = rawMaxVal > 0 ? rawMaxVal : 1;
 
   return (
     <SafeStage brand={brand} styleRules={styleRules}>

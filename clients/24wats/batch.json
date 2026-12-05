@@ -242,17 +242,17 @@
           "bars": [
             {
               "label": "توزيع يدوي متأخر",
-              "value": 34,
+              "value": 14,
               "displayValue": "14%"
             },
             {
               "label": "رد تقليدي بدون تأهيل",
-              "value": 54,
+              "value": 23,
               "displayValue": "23%"
             },
             {
               "label": "توجيه ذكي عبر 24wats",
-              "value": 94,
+              "value": 42,
               "displayValue": "42%",
               "highlight": true
             }

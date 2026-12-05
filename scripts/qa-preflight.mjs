@@ -388,6 +388,16 @@ function validateClientWorkspaces(errors, warnings) {
               if (typeof metric.value !== 'number' || !Number.isFinite(metric.value)) {
                 errors.push(`${sceneLabel}#metrics[${mIdx}].value: must be a finite number`);
               }
+              if (
+                metric.decimals !== undefined &&
+                (!Number.isInteger(metric.decimals) || metric.decimals < 0 || metric.decimals > 20)
+              ) {
+                errors.push(
+                  `${sceneLabel}#metrics[${mIdx}].decimals: must be an integer between 0 and 20 (got ${JSON.stringify(
+                    metric.decimals
+                  )})`
+                );
+              }
               if (typeof metric.label !== 'string' || !metric.label.trim()) {
                 errors.push(`${sceneLabel}#metrics[${mIdx}].label: must be a non-empty string`);
               }

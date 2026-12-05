@@ -23,12 +23,24 @@ export function getSafeZones(styleRules?: StyleRules): {
   horizontal: number;
 } {
   const sz = styleRules?.safeZones;
+  const rawTop = sz?.top ?? sz?.topPx;
+  const rawBottom = sz?.bottom ?? sz?.bottomPx;
+  const rawHorizontal = sz?.horizontal ?? sz?.horizontalPx;
+
   return {
-    top: Math.max(160, sz?.top ?? sz?.topPx ?? DEFAULT_SAFE_TOP),
-    bottom: Math.max(300, sz?.bottom ?? sz?.bottomPx ?? DEFAULT_SAFE_BOTTOM),
+    top: Math.max(
+      DEFAULT_SAFE_TOP,
+      typeof rawTop === 'number' && Number.isFinite(rawTop) ? rawTop : DEFAULT_SAFE_TOP
+    ),
+    bottom: Math.max(
+      DEFAULT_SAFE_BOTTOM,
+      typeof rawBottom === 'number' && Number.isFinite(rawBottom) ? rawBottom : DEFAULT_SAFE_BOTTOM
+    ),
     horizontal: Math.max(
       MIN_HORIZONTAL_PADDING,
-      sz?.horizontal ?? sz?.horizontalPx ?? DEFAULT_SAFE_HORIZONTAL
+      typeof rawHorizontal === 'number' && Number.isFinite(rawHorizontal)
+        ? rawHorizontal
+        : DEFAULT_SAFE_HORIZONTAL
     ),
   };
 }

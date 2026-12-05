@@ -146,7 +146,12 @@ export const MetricGridSceneView: React.FC<MetricGridSceneProps> = ({
               typeof metric?.value === 'number' && Number.isFinite(metric.value)
                 ? metric.value
                 : 0;
-            const decimals = metric?.decimals ?? (Number.isInteger(rawValue) ? 0 : 1);
+            const defaultDecimals = Number.isInteger(rawValue) ? 0 : 1;
+            const rawDecimals =
+              typeof metric?.decimals === 'number' && Number.isFinite(metric.decimals)
+                ? Math.trunc(metric.decimals)
+                : defaultDecimals;
+            const decimals = Math.max(0, Math.min(20, rawDecimals));
             const currentVal = rawValue * countProgress;
             const formattedNumber =
               decimals > 0

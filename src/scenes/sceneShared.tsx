@@ -110,14 +110,17 @@ export const SafeStage: React.FC<{
   children: React.ReactNode;
 }> = ({ brand, styleRules, children }) => {
   const safeZones = getSafeZones(styleRules);
+  const top = Math.max(220, safeZones.top);
+  const bottom = Math.max(340, safeZones.bottom);
+  const horizontal = Math.max(64, safeZones.horizontal);
 
   return (
     <AbsoluteFill
       style={{
-        paddingTop: safeZones.top,
-        paddingBottom: safeZones.bottom,
-        paddingLeft: safeZones.horizontal,
-        paddingRight: safeZones.horizontal,
+        paddingTop: top,
+        paddingBottom: bottom,
+        paddingLeft: horizontal,
+        paddingRight: horizontal,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',

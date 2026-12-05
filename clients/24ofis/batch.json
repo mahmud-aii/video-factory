@@ -177,12 +177,12 @@
           "bars": [
             {
               "label": "معاملات فردية غير منسقة",
-              "value": 90,
+              "value": 21,
               "displayValue": "21 يوماً"
             },
             {
               "label": "مسار 24.ofis التنفيذي الموحد",
-              "value": 28,
+              "value": 5,
               "displayValue": "5 أيام",
               "highlight": true
             }

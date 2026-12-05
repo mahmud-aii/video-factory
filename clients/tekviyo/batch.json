@@ -266,17 +266,17 @@
           "bars": [
             {
               "label": "واجهة تقليدية بطيئة",
-              "value": 28,
+              "value": 1.2,
               "displayValue": "1.2%"
             },
             {
               "label": "صفحة هبوط عامة",
-              "value": 52,
+              "value": 2.4,
               "displayValue": "2.4%"
             },
             {
               "label": "منظومة ويب تيك فيو المتكاملة",
-              "value": 96,
+              "value": 4.8,
               "displayValue": "4.8%",
               "highlight": true
             }
