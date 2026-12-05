@@ -45,6 +45,11 @@ const SUPPORTED_SCENE_TYPES = new Set([
   'bar_chart',
   'timeline_steps',
   'cta',
+  'metric_grid',
+  'process_flow',
+  'quote_spotlight',
+  'split_reveal',
+  'feature_checklist',
 ]);
 
 const HEX_COLOR_REGEX = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
@@ -370,6 +375,109 @@ function validateClientWorkspaces(errors, warnings) {
             }
           }
         }
+        if (scene.type === 'metric_grid') {
+          if (!Array.isArray(scene.metrics) || scene.metrics.length === 0) {
+            errors.push(`${sceneLabel} (metric_grid): "metrics" must be a non-empty array`);
+          } else {
+            for (let mIdx = 0; mIdx < scene.metrics.length; mIdx++) {
+              const metric = scene.metrics[mIdx];
+              if (!metric || typeof metric !== 'object') {
+                errors.push(`${sceneLabel}#metrics[${mIdx}]: must be an object`);
+                continue;
+              }
+              if (typeof metric.value !== 'number' || !Number.isFinite(metric.value)) {
+                errors.push(`${sceneLabel}#metrics[${mIdx}].value: must be a finite number`);
+              }
+              if (
+                metric.decimals !== undefined &&
+                (!Number.isInteger(metric.decimals) || metric.decimals < 0 || metric.decimals > 20)
+              ) {
+                errors.push(
+                  `${sceneLabel}#metrics[${mIdx}].decimals: must be an integer between 0 and 20 (got ${JSON.stringify(
+                    metric.decimals
+                  )})`
+                );
+              }
+              if (typeof metric.label !== 'string' || !metric.label.trim()) {
+                errors.push(`${sceneLabel}#metrics[${mIdx}].label: must be a non-empty string`);
+              }
+              validateIconName(
+                metric.icon,
+                `${sceneLabel}#metrics[${mIdx}].icon`,
+                errors,
+                warnings
+              );
+            }
+          }
+        }
+        if (scene.type === 'process_flow') {
+          if (!Array.isArray(scene.nodes) || scene.nodes.length === 0) {
+            errors.push(`${sceneLabel} (process_flow): "nodes" must be a non-empty array`);
+          } else {
+            for (let nIdx = 0; nIdx < scene.nodes.length; nIdx++) {
+              const node = scene.nodes[nIdx];
+              if (!node || typeof node !== 'object') {
+                errors.push(`${sceneLabel}#nodes[${nIdx}]: must be an object`);
+                continue;
+              }
+              if (typeof node.label !== 'string' || !node.label.trim()) {
+                errors.push(`${sceneLabel}#nodes[${nIdx}].label: must be a non-empty string`);
+              }
+              validateIconName(
+                node.icon,
+                `${sceneLabel}#nodes[${nIdx}].icon`,
+                errors,
+                warnings
+              );
+            }
+          }
+        }
+        if (scene.type === 'quote_spotlight') {
+          if (typeof scene.quote !== 'string' || !scene.quote.trim()) {
+            errors.push(`${sceneLabel} (quote_spotlight): "quote" must be a non-empty string`);
+          }
+          if (typeof scene.author !== 'string' || !scene.author.trim()) {
+            errors.push(`${sceneLabel} (quote_spotlight): "author" must be a non-empty string`);
+          }
+          if (
+            scene.rating !== undefined &&
+            (typeof scene.rating !== 'number' ||
+              !Number.isFinite(scene.rating) ||
+              scene.rating < 1 ||
+              scene.rating > 5)
+          ) {
+            errors.push(`${sceneLabel}#rating: must be a number between 1 and 5`);
+          }
+        }
+        if (scene.type === 'split_reveal') {
+          for (const key of ['beforeLabel', 'beforeText', 'afterLabel', 'afterText']) {
+            if (typeof scene[key] !== 'string' || !scene[key].trim()) {
+              errors.push(`${sceneLabel} (split_reveal): "${key}" must be a non-empty string`);
+            }
+          }
+        }
+        if (scene.type === 'feature_checklist') {
+          if (!Array.isArray(scene.items) || scene.items.length === 0) {
+            errors.push(`${sceneLabel} (feature_checklist): "items" must be a non-empty array`);
+          } else {
+            for (let itemIdx = 0; itemIdx < scene.items.length; itemIdx++) {
+              const item = scene.items[itemIdx];
+              if (!item || typeof item !== 'object') {
+                errors.push(`${sceneLabel}#items[${itemIdx}]: must be an object`);
+                continue;
+              }
+              if (typeof item.text !== 'string' || !item.text.trim()) {
+                errors.push(`${sceneLabel}#items[${itemIdx}].text: must be a non-empty string`);
+              }
+              validateIconName(
+                item.icon,
+                `${sceneLabel}#items[${itemIdx}].icon`,
+                errors,
+                warnings
+              );
+            }
+          }
+        }
       }
 
       if (Math.round(weightSum * 100) / 100 !== 100) {
@@ -567,7 +675,7 @@ function runHeadlessStillSmokeCheck(errors) {
       enabled: true,
       title: 'Tekviyo | تيك فيو — QA Headless Still Smoke Check',
       audio: {
-        fallbackSeconds: 4,
+        fallbackSeconds: 10,
       },
       captions: {
         enabled: true,
@@ -576,31 +684,58 @@ function runHeadlessStillSmokeCheck(errors) {
       },
       scenes: [
         {
-          type: 'hook',
-          weight: 34,
-          icon: 'shield-check',
-          badge: 'تيك فيو | حلول رقمية للأعمال',
-          headline: 'نبني حضورك الرقمي وننظّم عملياتك',
-          subtext: 'اختبار آلي لخط Tajawal والهوامش الآمنة',
+          type: 'metric_grid',
+          weight: 20,
+          icon: 'bar-chart-3',
+          badge: 'تيك فيو | مؤشرات الأداء',
+          title: 'نتائج رقمية قابلة للقياس منذ الشهر الأول',
+          metrics: [
+            { value: 94, prefix: '+', suffix: '%', label: 'كفاءة العمليات', icon: 'trending-up', highlight: true },
+            { value: 3, suffix: 'x', label: 'سرعة الاستجابة', icon: 'zap' },
+            { value: 24, suffix: '/7', label: 'استمرارية الأنظمة', icon: 'cpu' },
+            { value: 100, suffix: '%', label: 'توافق الهوية', icon: 'shield-check' },
+          ],
         },
         {
-          type: 'stat',
-          weight: 33,
-          icon: 'trending-up',
-          value: 100,
-          suffix: '%',
-          label: 'جاهزية خط الإنتاج السحابي',
-          sublabel: 'تباين لوني متوافق مع معايير WCAG AA',
+          type: 'process_flow',
+          weight: 20,
+          icon: 'layers',
+          title: 'مسار الأتمتة الذكية للأعمال',
+          nodes: [
+            { label: 'استقبال الطلب تلقائياً', detail: 'ربط مباشر مع الموقع وواتساب', icon: 'globe' },
+            { label: 'تصنيف العميل وتوجيهه', detail: 'تحديث فوري في لوحة المبيعات', icon: 'cpu' },
+            { label: 'متابعة وإغلاق الصفقة', detail: 'تقارير لحظية للإدارة التنفيذية', icon: 'check-circle' },
+          ],
         },
         {
-          type: 'cta',
-          weight: 33,
-          icon: 'rocket',
-          eyebrow: 'Tekviyo | تيك فيو',
-          headline: 'انطلق بمنظومتك الرقمية المتكاملة',
-          subtext: 'تواصل معنا عبر واتساب: +90 582 553 52 52',
-          ctaText: 'اطلب استشارتك الآن',
-          footerText: 'tekviyo.com  •  +90 582 553 52 52',
+          type: 'split_reveal',
+          weight: 20,
+          icon: 'sparkles',
+          beforeLabel: 'قبل الأتمتة',
+          beforeText: 'متابعة يدوية بطيئة وضياع مستمر للفرص البيعية اليومية',
+          afterLabel: 'مع منظومة تيك فيو',
+          afterText: 'ردود فورية، مسار مبيعات منظم، ونمو مستدام على مدار الساعة',
+        },
+        {
+          type: 'quote_spotlight',
+          weight: 20,
+          icon: 'award',
+          rating: 5,
+          quote: 'تنظيم العمليات الرقمية ضاعف سرعة إغلاق الصفقات واختصر ساعات المتابعة اليومية',
+          author: 'إدارة تطوير الأعمال',
+          role: 'Tekviyo | تيك فيو — tekviyo.com',
+        },
+        {
+          type: 'feature_checklist',
+          weight: 20,
+          icon: 'badge-check',
+          badge: 'جاهزية متكاملة',
+          title: 'لماذا تختار الشركات منظومة تيك فيو؟',
+          items: [
+            { text: 'مواقع ومنصات سريعة التحميل', subtext: 'مصممة لرفع معدل التحويل', icon: 'globe' },
+            { text: 'أتمتة المبيعات وخدمة العملاء', subtext: 'تكامل مباشر عبر +90 582 553 52 52', icon: 'zap' },
+            { text: 'تقارير أداء تنفيذية دقيقة', subtext: 'رؤية واضحة لكل مرحلة نمو', icon: 'bar-chart-3' },
+          ],
         },
       ],
     },
@@ -613,21 +748,22 @@ function runHeadlessStillSmokeCheck(errors) {
       validImages: [],
     },
     captionWords: [
-      { word: 'تيك', start: 0.1, end: 0.4 },
-      { word: 'فيو', start: 0.4, end: 0.85 },
-      { word: 'تبني', start: 0.85, end: 1.35 },
-      { word: 'حضورك', start: 1.55, end: 2.05 },
-      { word: 'الرقمي', start: 2.05, end: 2.6 },
+      { word: 'تيك', start: 0.2, end: 0.6 },
+      { word: 'فيو', start: 0.6, end: 1.1 },
+      { word: 'تبني', start: 1.1, end: 1.6 },
+      { word: 'منظومتك', start: 1.6, end: 2.2 },
     ],
   };
 
   fs.writeFileSync(propsPath, `${JSON.stringify(smokeProps, null, 2)}\n`, 'utf8');
 
-  // 4.0s @ 60fps = 240 frames (0..239) -> test start (f=20), mid (f=120), end (f=215)
+  // 10.0s @ 60fps = 600 frames (5 scenes x 120 frames each) -> test each Lego v2 scene
   const targets = [
-    { label: 'start', frame: 20, file: 'still-start-f20.png' },
-    { label: 'mid', frame: 120, file: 'still-mid-f120.png' },
-    { label: 'end', frame: 215, file: 'still-end-f215.png' },
+    { label: 'metric_grid', frame: 65, file: 'still-01-metric-grid-f65.png' },
+    { label: 'process_flow', frame: 185, file: 'still-02-process-flow-f185.png' },
+    { label: 'split_reveal', frame: 315, file: 'still-03-split-reveal-f315.png' },
+    { label: 'quote_spotlight', frame: 425, file: 'still-04-quote-spotlight-f425.png' },
+    { label: 'feature_checklist', frame: 545, file: 'still-05-feature-checklist-f545.png' },
   ];
 
   const npxBin = process.platform === 'win32' ? 'npx.cmd' : 'npx';

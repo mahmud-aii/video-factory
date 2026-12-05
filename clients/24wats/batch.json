@@ -4,6 +4,7 @@
     "width": 1080,
     "height": 1920,
     "skipExisting": true,
+    "concurrency": 2,
     "defaultLanguage": "ar"
   },
   "videos": [
@@ -27,14 +28,14 @@
       "scenes": [
         {
           "type": "hook",
-          "weight": 1,
+          "weight": 25,
           "badge": "أتمتة واتساب الذكية",
           "headline": "لا تخسر أي عميل بسبب تأخر الرد",
           "subtext": "مساعد واتساب يعمل 24/7 ويحجز المواعيد تلقائياً"
         },
         {
           "type": "ui_card",
-          "weight": 1,
+          "weight": 25,
           "variant": "whatsapp",
           "appName": "24wats Bot",
           "timestamp": "الآن",
@@ -56,19 +57,245 @@
         },
         {
           "type": "broll_text",
-          "weight": 1,
+          "weight": 25,
           "videoPath": "broll/demo_001.mp4",
+          "stockQuery": "modern office smartphone messaging workspace vertical",
+          "stockOrientation": "portrait",
           "tag": "مبيعات مستمرة",
           "headline": "كل رسالة تتحول إلى فرصة بيع",
           "subtext": "متابعة تلقائية ذكية بدون توقف"
         },
         {
           "type": "cta",
-          "weight": 1,
+          "weight": 25,
           "eyebrow": "24wats",
           "headline": "فعّل واتساب شركتك اليوم",
           "subtext": "ربط رسمي سريع خلال أقل من 15 دقيقة",
           "ctaText": "جرّب 24wats الآن"
+        }
+      ]
+    },
+    {
+      "id": "auto_lego_01_instant_crm",
+      "enabled": true,
+      "title": "24wats — الرد الفوري وربط واتساب الرسمي مع الـ CRM",
+      "caption": "تأخر الرد لدقائق يكفي لانتقال العميل إلى منافسك. مع 24wats استجب لكل رسالة واتساب خلال ثوانٍ، صنّف العملاء تلقائياً، واربط محادثاتك مباشرة بنظام الـ CRM على مدار الساعة.\n\nابدأ الآن مع @24wats\n\n#24wats #أتمتة_واتساب #WhatsAppAPI #خدمة_العملاء #مبيعات_ذكية",
+      "audio": {
+        "voicePath": "",
+        "bgmPath": "",
+        "fallbackSeconds": 16
+      },
+      "captions": {
+        "enabled": false
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "weight": 15,
+          "icon": "message-circle",
+          "badge": "24wats | واتساب API الرسمي",
+          "headline": "لا تخسر عميلك بسبب تأخر الرد دقائق",
+          "subtext": "استجابة آلية فورية وربط مباشر مع الـ CRM"
+        },
+        {
+          "type": "split_reveal",
+          "weight": 18,
+          "icon": "zap",
+          "beforeLabel": "واتساب تقليدي يدوي",
+          "beforeText": "رسائل متراكمة بدون رد وضياع فرص البيع خارج الدوام",
+          "afterLabel": "منصة 24wats الرسمية",
+          "afterText": "رد آلي خلال ثانيتين وتحديث فوري لملف العميل 24/7"
+        },
+        {
+          "type": "whatsapp_chat",
+          "weight": 18,
+          "contactName": "مساعد 24wats الذكي",
+          "messages": [
+            {
+              "sender": "client",
+              "text": "مرحباً، أريد تفاصيل الباقات وحجز موعد عرض",
+              "time": "21:45"
+            },
+            {
+              "sender": "bot",
+              "text": "أهلاً بك، إليك الباقات المتاحة وتم تأكيد موعدك غداً",
+              "time": "21:45"
+            }
+          ]
+        },
+        {
+          "type": "metric_grid",
+          "weight": 18,
+          "icon": "trending-up",
+          "badge": "سرعة تصنع الفارق",
+          "title": "مؤشرات الأداء بعد تفعيل 24wats",
+          "metrics": [
+            {
+              "value": 2,
+              "suffix": "s",
+              "label": "زمن الرد التلقائي الأول",
+              "icon": "zap",
+              "highlight": true
+            },
+            {
+              "value": 24,
+              "suffix": "/7",
+              "label": "تغطية مستمرة بلا انقطاع",
+              "icon": "clock"
+            },
+            {
+              "value": 3,
+              "suffix": "x",
+              "label": "ارتفاع معدل تحويل المحادثات",
+              "icon": "trending-up"
+            },
+            {
+              "value": 100,
+              "suffix": "%",
+              "label": "ربط رسمي آمن ومعتمد",
+              "icon": "shield-check"
+            }
+          ]
+        },
+        {
+          "type": "feature_checklist",
+          "weight": 16,
+          "icon": "check-circle",
+          "title": "مزايا جاهزة للتفعيل خلال دقائق",
+          "items": [
+            {
+              "text": "صندوق وارد موحد لكامل فريق المبيعات",
+              "icon": "users"
+            },
+            {
+              "text": "إرسال العروض والفواتير وتأكيد المواعيد آلياً",
+              "icon": "send"
+            },
+            {
+              "text": "مزامنة لحظية مع أنظمة الـ CRM والمتاجر",
+              "icon": "layers"
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "weight": 15,
+          "icon": "rocket",
+          "eyebrow": "24wats",
+          "headline": "حوّل محادثات واتساب إلى مبيعات فعلية",
+          "subtext": "ربط رسمي معتمد بدون خطر حظر الرقم",
+          "ctaText": "فعّل حساب شركتك مع 24wats",
+          "footerText": "@24wats  •  WhatsApp Business API"
+        }
+      ]
+    },
+    {
+      "id": "auto_lego_02_lead_routing",
+      "enabled": true,
+      "title": "24wats — توجيه العملاء المحتملين وإغلاق الصفقات آلياً",
+      "caption": "من أول نقرة على الإعلان حتى إغلاق الصفقة: 24wats يستقبل العميل على واتساب، يؤهّل طلبه بالأسئلة الذكية، ويوجهه للمندوب المختص في ثوانٍ معدودة.\n\nطوّر مبيعات فريقك مع @24wats\n\n#24wats #إدارة_المبيعات #CRM #واتساب_للأعمال #أتمتة_التسويق",
+      "audio": {
+        "voicePath": "",
+        "bgmPath": "",
+        "fallbackSeconds": 16
+      },
+      "captions": {
+        "enabled": false
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "weight": 15,
+          "icon": "target",
+          "badge": "24wats | توجيه المبيعات الذكي",
+          "headline": "وجّه كل عميل للمندوب المناسب تلقائياً",
+          "subtext": "مسار محادثة ذكي يضاعف إنتاجية فريق المبيعات"
+        },
+        {
+          "type": "process_flow",
+          "weight": 22,
+          "icon": "layers",
+          "badge": "رحلة العميل المؤتمتة",
+          "title": "من نقرة الإعلان إلى إغلاق الصفقة",
+          "nodes": [
+            {
+              "label": "دخول العميل من إعلان واتساب",
+              "detail": "ترحيب فوري مخصص حسب الحملة الإعلانية",
+              "icon": "message-circle"
+            },
+            {
+              "label": "تأهيل الاحتياج عبر القوائم التفاعلية",
+              "detail": "تحديد الخدمة والميزانية والمدينة بدقة",
+              "icon": "search"
+            },
+            {
+              "label": "تحويل المحادثة للمندوب المختص",
+              "detail": "إشعار فوري مع ملخص كامل لطلب العميل",
+              "icon": "headphones"
+            }
+          ]
+        },
+        {
+          "type": "bar_chart",
+          "weight": 17,
+          "title": "نسبة إغلاق الصفقات من حملات واتساب",
+          "bars": [
+            {
+              "label": "توزيع يدوي متأخر",
+              "value": 14,
+              "displayValue": "14%"
+            },
+            {
+              "label": "رد تقليدي بدون تأهيل",
+              "value": 23,
+              "displayValue": "23%"
+            },
+            {
+              "label": "توجيه ذكي عبر 24wats",
+              "value": 42,
+              "displayValue": "42%",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "quote_spotlight",
+          "weight": 16,
+          "icon": "award",
+          "rating": 5,
+          "quote": "فرز العملاء تلقائياً عبر واتساب وفّر ساعات طويلة لفريقنا ورفع جودة المكالمات البيعية",
+          "author": "مدير عمليات المبيعات",
+          "role": "منظومة 24wats للأعمال"
+        },
+        {
+          "type": "feature_checklist",
+          "weight": 15,
+          "icon": "shield-check",
+          "title": "تحكم إداري كامل بكل محادثة",
+          "items": [
+            {
+              "text": "توزيع تلقائي عادل بين مندوبي المبيعات",
+              "icon": "users"
+            },
+            {
+              "text": "تقارير دقيقة لسرعة استجابة كل موظف",
+              "icon": "bar-chart-3"
+            },
+            {
+              "text": "إعادة استهداف تلقائية للعملاء المترددين",
+              "icon": "sparkles"
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "weight": 15,
+          "icon": "send",
+          "eyebrow": "24wats",
+          "headline": "ضاعف كفاءة فريق مبيعاتك اليوم",
+          "subtext": "تفعيل سريع ودعم تقني متكامل بالعربية",
+          "ctaText": "اطلب عرضك التوضيحي من 24wats",
+          "footerText": "@24wats"
         }
       ]
     }

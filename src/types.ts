@@ -316,6 +316,71 @@ export type CtaScene = BaseScene & {
   icon?: string;
 };
 
+export type MetricGridItem = {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  label: string;
+  icon?: string;
+  highlight?: boolean;
+};
+
+export type MetricGridScene = BaseScene & {
+  type: 'metric_grid';
+  title: string;
+  badge?: string;
+  icon?: string;
+  metrics: MetricGridItem[];
+};
+
+export type ProcessFlowNode = {
+  label: string;
+  detail?: string;
+  icon?: string;
+};
+
+export type ProcessFlowScene = BaseScene & {
+  type: 'process_flow';
+  title: string;
+  badge?: string;
+  icon?: string;
+  nodes: ProcessFlowNode[];
+};
+
+export type QuoteSpotlightScene = BaseScene & {
+  type: 'quote_spotlight';
+  quote: string;
+  author: string;
+  role?: string;
+  rating?: number;
+  icon?: string;
+};
+
+export type SplitRevealScene = BaseScene & {
+  type: 'split_reveal';
+  title?: string;
+  beforeLabel: string;
+  beforeText: string;
+  afterLabel: string;
+  afterText: string;
+  icon?: string;
+};
+
+export type FeatureChecklistItem = {
+  text: string;
+  subtext?: string;
+  icon?: string;
+};
+
+export type FeatureChecklistScene = BaseScene & {
+  type: 'feature_checklist';
+  title: string;
+  badge?: string;
+  icon?: string;
+  items: FeatureChecklistItem[];
+};
+
 export type SceneItem =
   | HookScene
   | StatScene
@@ -326,7 +391,12 @@ export type SceneItem =
   | WhatsappChatScene
   | BarChartScene
   | TimelineStepsScene
-  | CtaScene;
+  | CtaScene
+  | MetricGridScene
+  | ProcessFlowScene
+  | QuoteSpotlightScene
+  | SplitRevealScene
+  | FeatureChecklistScene;
 
 export type SceneConfig = SceneItem;
 

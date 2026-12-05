@@ -4,6 +4,7 @@
     "width": 1080,
     "height": 1920,
     "skipExisting": true,
+    "concurrency": 2,
     "defaultLanguage": "ar"
   },
   "videos": [
@@ -90,6 +91,243 @@
           "subtext": "تواصل معنا مباشرة عبر واتساب: +90 582 553 52 52",
           "ctaText": "اطلب استشارتك الآن",
           "footerText": "tekviyo.com  •  +90 582 553 52 52"
+        }
+      ]
+    },
+    {
+      "id": "auto_lego_01_ai_ops",
+      "enabled": true,
+      "title": "Tekviyo | تيك فيو — أتمتة العمليات والمبيعات بالذكاء الاصطناعي",
+      "caption": "توقف عن إهدار ساعات فريقك في المتابعة اليدوية المتكررة. منظومة الأتمتة الذكية من تيك فيو تربط موقعك وواتساب ولوحة المبيعات في مسار واحد يعمل 24/7 بدقة كاملة.\n\nتواصل معنا عبر tekviyo.com أو واتساب: +90 582 553 52 52\n\n#تيك_فيو #TEKVIYO #أتمتة_الأعمال #الذكاء_الاصطناعي #نمو_الأعمال",
+      "audio": {
+        "voicePath": "",
+        "bgmPath": "",
+        "fallbackSeconds": 16
+      },
+      "captions": {
+        "enabled": false
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "weight": 15,
+          "icon": "cpu",
+          "badge": "تيك فيو | أتمتة ذكية للأعمال",
+          "headline": "لا تدع المهام اليدوية تعطل نمو شركتك",
+          "subtext": "حوّل عملياتك اليومية إلى نظام آلي يعمل 24/7"
+        },
+        {
+          "type": "split_reveal",
+          "weight": 18,
+          "icon": "zap",
+          "beforeLabel": "الإدارة التقليدية",
+          "beforeText": "بيانات مبعثرة وتأخر مستمر في متابعة طلبات العملاء",
+          "afterLabel": "منظومة تيك فيو الذكية",
+          "afterText": "ربط لحظي بين الموقع وواتساب ولوحة المبيعات تلقائياً"
+        },
+        {
+          "type": "process_flow",
+          "weight": 20,
+          "icon": "layers",
+          "badge": "مسار تشغيلي متكامل",
+          "title": "كيف تعمل أتمتة تيك فيو؟",
+          "nodes": [
+            {
+              "label": "استقبال العميل من الموقع والإعلانات",
+              "detail": "تسجيل فوري للبيانات بدون تدخل يدوي",
+              "icon": "globe"
+            },
+            {
+              "label": "تأهيل الطلب بالذكاء الاصطناعي",
+              "detail": "فرز الأولويات وتوجيه العميل للقسم المختص",
+              "icon": "cpu"
+            },
+            {
+              "label": "تحديث لوحة الإدارة وإغلاق الصفقة",
+              "detail": "تقارير أداء لحظية لصناع القرار",
+              "icon": "bar-chart-3"
+            }
+          ]
+        },
+        {
+          "type": "metric_grid",
+          "weight": 18,
+          "icon": "trending-up",
+          "badge": "أثر تشغيلي مباشر",
+          "title": "أرقام حقيقية بعد تفعيل الأتمتة",
+          "metrics": [
+            {
+              "value": 70,
+              "prefix": "-",
+              "suffix": "%",
+              "label": "توفير وقت المهام المتكررة",
+              "icon": "clock",
+              "highlight": true
+            },
+            {
+              "value": 3,
+              "suffix": "x",
+              "label": "مضاعفة سرعة استجابة المبيعات",
+              "icon": "zap"
+            },
+            {
+              "value": 24,
+              "suffix": "/7",
+              "label": "جاهزية استقبال الطلبات",
+              "icon": "shield-check"
+            },
+            {
+              "value": 99,
+              "suffix": "%",
+              "label": "دقة مزامنة بيانات العملاء",
+              "icon": "check-circle"
+            }
+          ]
+        },
+        {
+          "type": "whatsapp_chat",
+          "weight": 14,
+          "contactName": "نظام تيك فيو الآلي",
+          "messages": [
+            {
+              "sender": "client",
+              "text": "نحتاج ربط الموقع بنظام متابعة المبيعات",
+              "time": "10:14"
+            },
+            {
+              "sender": "bot",
+              "text": "تم تسجيل طلبكم وتحديد جلسة تحليل المنظومة اليوم",
+              "time": "10:14"
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "weight": 15,
+          "icon": "rocket",
+          "eyebrow": "Tekviyo | تيك فيو",
+          "headline": "أتمت عمليات شركتك وانطلق بثقة",
+          "subtext": "تواصل معنا عبر واتساب: +90 582 553 52 52",
+          "ctaText": "احجز جلسة تحليل مجانية",
+          "footerText": "tekviyo.com  •  +90 582 553 52 52"
+        }
+      ]
+    },
+    {
+      "id": "auto_lego_02_saas_growth",
+      "enabled": true,
+      "title": "Tekviyo | تيك فيو — منصات الويب وأنظمة الـ SaaS للنمو الرقمي",
+      "caption": "موقعك الرقمي ليس مجرد واجهة تعريفية، بل محرك مبيعات متكامل. في تيك فيو نصمّم ونطوّر منصات ويب وأنظمة SaaS عالية الأداء مصممة لتحويل الزيارات إلى عملاء فعليين.\n\nابدأ مشروعك عبر tekviyo.com أو +90 582 553 52 52\n\n#تيك_فيو #TEKVIYO #تطوير_مواقع #أنظمة_سحابية #تحول_رقمي",
+      "audio": {
+        "voicePath": "",
+        "bgmPath": "",
+        "fallbackSeconds": 16
+      },
+      "captions": {
+        "enabled": false
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "weight": 15,
+          "icon": "globe",
+          "badge": "تيك فيو | هندسة المنصات الرقمية",
+          "headline": "اجعل موقعك الرقمي ماكينة مبيعات مستمرة",
+          "subtext": "منصات ويب وأنظمة SaaS مصممة لرفع التحويل"
+        },
+        {
+          "type": "feature_checklist",
+          "weight": 21,
+          "icon": "badge-check",
+          "badge": "معايير هندسية متقدمة",
+          "title": "ماذا نبني لك في تيك فيو؟",
+          "items": [
+            {
+              "text": "مواقع مؤسسية فائقة السرعة والأمان",
+              "subtext": "مهيأة لمحركات البحث وتجربة الجوال",
+              "icon": "globe"
+            },
+            {
+              "text": "لوحات تحكم وأنظمة SaaS مخصصة",
+              "subtext": "بنية سحابية مرنة تتوسع مع نمو أعمالك",
+              "icon": "layers"
+            },
+            {
+              "text": "تكامل مباشر مع بوابات الدفع والـ CRM",
+              "subtext": "مسار شراء وحجز سلس بدون تعقيد",
+              "icon": "lock"
+            }
+          ]
+        },
+        {
+          "type": "bar_chart",
+          "weight": 18,
+          "title": "معدل تحويل الزوار بعد تطوير المنصة",
+          "bars": [
+            {
+              "label": "واجهة تقليدية بطيئة",
+              "value": 1.2,
+              "displayValue": "1.2%"
+            },
+            {
+              "label": "صفحة هبوط عامة",
+              "value": 2.4,
+              "displayValue": "2.4%"
+            },
+            {
+              "label": "منظومة ويب تيك فيو المتكاملة",
+              "value": 4.8,
+              "displayValue": "4.8%",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "quote_spotlight",
+          "weight": 17,
+          "icon": "award",
+          "rating": 5,
+          "quote": "البنية الرقمية المتقنة تختصر نصف تكلفة الإعلانات وتضاعف ثقة العملاء منذ اللحظة الأولى",
+          "author": "فريق الهندسة الرقمية",
+          "role": "Tekviyo | تيك فيو — tekviyo.com"
+        },
+        {
+          "type": "metric_grid",
+          "weight": 14,
+          "icon": "sparkles",
+          "title": "معايير الأداء القياسية لمنصاتنا",
+          "metrics": [
+            {
+              "value": 98,
+              "suffix": "/100",
+              "label": "مؤشر سرعة الأداء التقني",
+              "icon": "zap",
+              "highlight": true
+            },
+            {
+              "value": 100,
+              "suffix": "%",
+              "label": "توافق متكامل مع الهواتف",
+              "icon": "check-circle"
+            },
+            {
+              "value": 2,
+              "prefix": "<",
+              "suffix": "s",
+              "label": "زمن تحميل الصفحات الرئيسية",
+              "icon": "clock"
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "weight": 15,
+          "icon": "send",
+          "eyebrow": "Tekviyo | تيك فيو",
+          "headline": "ابنِ منصتك الرقمية بمعايير عالمية",
+          "subtext": "استشارة تقنية مباشرة: +90 582 553 52 52",
+          "ctaText": "ابدأ مشروعك مع تيك فيو",
+          "footerText": "tekviyo.com  •  @tekviyo"
         }
       ]
     }
